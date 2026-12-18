@@ -3,48 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boletín Phelan-McDermid</title>
-<meta name="description" content="Boletín cuatrimestral con las webs y redes sociales sobre el síndrome de Phelan-McDermid, SHANK3 y 22q13 en todos los idiomas. Sale una edición nueva cada cuatro meses: en abril, agosto y diciembre.">
-<link rel="icon" href="https://22q13.org.es/wp-content/uploads/2023/11/cropped-isotipo_ASPM-32x32.png">
+<title>Boletín Phelan-McDermid · PMS GO</title>
+<meta name="description" content="Boletín cuatrimestral de PMS GO con las webs y redes sociales sobre el síndrome de Phelan-McDermid, SHANK3 y 22q13 en todos los idiomas. / Four-monthly PMS GO bulletin of websites and social media about Phelan-McDermid syndrome, SHANK3 and 22q13 in every language.">
+<link rel="icon" href="assets/pmsgo-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Aspecto basado en 22q13.org.es (ASPM): Montserrat, verdes corporativos y lima */
+/* Marca PMS GO: Hanken Grotesk; verde #2C654F, azul #8BCDDE, verde claro #D0DE8F, beige #FAF7EE, negro #171717 */
 :root{
-  --bg:#f7f9f7; --card:#ffffff; --ink:#333333; --muted:#666666; --line:#e3e8e3;
-  --title:#004b23; --brand:#1a692d; --brand-soft:#eef7e6; --lime:#81d742;
-  --new:#8f560e; --new-accent:#dd9933; --new-bg:#fdf5e8; --new-line:#efc98d;
-  --today:#b0275f; --today-bg:#fcebf2;
-  --chip:#f2f2f2;
+  --bg:#FAF7EE; --card:#ffffff; --ink:#171717; --muted:#5a636e; --line:#e6e1d3;
+  --title:#2C654F; --brand:#2C654F; --brand-soft:#eef3e0; --blue:#8BCDDE; --lgreen:#D0DE8F;
+  --new:#2C654F; --new-accent:#8BCDDE; --new-bg:#eef8fb; --new-line:#bfe3ec;
+  --chip:#f1eee4;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0f1712; --card:#17221a; --ink:#e6ece7; --muted:#a3b0a6; --line:#2a3a2e;
-    --title:#9fdc76; --brand:#81d742; --brand-soft:#1b2d1f; --lime:#81d742;
-    --new:#f0b45a; --new-accent:#dd9933; --new-bg:#2b2213; --new-line:#7a5620;
-    --today:#f38ab5; --today-bg:#331a27;
-    --chip:#223027;
+    --bg:#121815; --card:#1a2420; --ink:#eef0ec; --muted:#a9b4ad; --line:#2c3a33;
+    --title:#D0DE8F; --brand:#8BCDDE; --brand-soft:#1f2d27; --blue:#8BCDDE; --lgreen:#D0DE8F;
+    --new:#8BCDDE; --new-accent:#8BCDDE; --new-bg:#17272c; --new-line:#2f5560;
+    --chip:#243029;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0f1712; --card:#17221a; --ink:#e6ece7; --muted:#a3b0a6; --line:#2a3a2e;
-  --title:#9fdc76; --brand:#81d742; --brand-soft:#1b2d1f; --lime:#81d742;
-  --new:#f0b45a; --new-accent:#dd9933; --new-bg:#2b2213; --new-line:#7a5620;
-  --today:#f38ab5; --today-bg:#331a27;
-  --chip:#223027;
+  --bg:#121815; --card:#1a2420; --ink:#eef0ec; --muted:#a9b4ad; --line:#2c3a33;
+  --title:#D0DE8F; --brand:#8BCDDE; --brand-soft:#1f2d27; --blue:#8BCDDE; --lgreen:#D0DE8F;
+  --new:#8BCDDE; --new-accent:#8BCDDE; --new-bg:#17272c; --new-line:#2f5560;
+  --chip:#243029;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Montserrat,Helvetica,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Hanken Grotesk",Helvetica,Arial,sans-serif}
 a{color:var(--brand)}
 h1,h2,h3{color:var(--title);font-weight:700}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-.topbar{background:var(--lime);height:8px}
+.topbar{height:8px;background:linear-gradient(90deg,#171717 0 25%,#8BCDDE 25% 50%,#2C654F 50% 75%,#D0DE8F 75%)}
 header{background:var(--card);border-bottom:1px solid var(--line)}
 header .wrap{padding-top:20px;padding-bottom:26px}
-.logo{display:block;height:58px;width:auto;margin:0 0 18px}
-:root[data-theme="dark"] .logo{background:#fff;border-radius:8px;padding:6px 10px;height:70px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo{background:#fff;border-radius:8px;padding:6px 10px;height:70px}}
+.tools{float:right;display:flex;gap:8px;align-items:center}
+.logo{display:block;height:54px;width:auto;max-width:100%;margin:0 0 18px}
+:root[data-theme="dark"] .logo{background:#fff;border-radius:8px;padding:6px 10px;height:66px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo{background:#fff;border-radius:8px;padding:6px 10px;height:66px}}
 .kicker{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);margin:0}
 h1{font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.15;margin:.3rem 0 .5rem}
 .meta{color:var(--muted);font-size:.95rem;margin:0}
@@ -53,28 +51,25 @@ h1{font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.15;margin:.3rem 0 .5rem}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
 section{margin:30px 0}
-h2{font-size:1.35rem;margin:0 0 6px;padding-left:12px;border-left:5px solid var(--lime)}
+h2{font-size:1.35rem;margin:0 0 6px;padding-left:12px;border-left:5px solid var(--lgreen)}
 .sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
 .intro{background:var(--brand-soft);border-radius:10px;padding:14px 16px;margin:0 0 16px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.stat b{display:block;font-size:1.5rem;line-height:1.2}
+.stat b{display:block;font-size:1.5rem;line-height:1.2;color:var(--title)}
 .stat small{color:var(--muted)}
 .stat.new b{color:var(--new)}
 .list{display:grid;gap:10px}
 .item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:12px 14px}
 .item.is-new{background:var(--new-bg);border-color:var(--new-line);border-left-color:var(--new-accent)}
-.item.is-today{background:var(--today-bg);border-left-color:var(--today)}
 .item h3{font-size:1.02rem;margin:0 0 2px;overflow-wrap:anywhere}
 .item h3 a{text-decoration:none}
 .item h3 a:hover{text-decoration:underline}
 .item.is-new h3 a{color:var(--new)}
-.item.is-today h3 a{color:var(--today)}
 .item p{margin:2px 0 6px;color:var(--muted);font-size:.93rem}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{background:var(--chip);border-radius:999px;padding:1px 9px;font-size:.78rem;color:var(--muted)}
-.badge{border-radius:999px;padding:1px 9px;font-size:.74rem;font-weight:700;letter-spacing:.03em;color:#fff;background:var(--new)}
-.is-today .badge{background:var(--today)}
+.badge{border-radius:999px;padding:1px 9px;font-size:.74rem;font-weight:700;letter-spacing:.03em;color:#fff;background:#2C654F}
 .controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .controls input,.controls select{font:inherit;font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
 .controls input{flex:1 1 220px}
@@ -84,21 +79,30 @@ details.edition{background:var(--card);border:1px solid var(--line);border-radiu
 details.edition summary{cursor:pointer;font-weight:600}
 details.edition ul{margin:8px 0 0;padding-left:20px}
 footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding:18px 0 40px;margin-top:40px}
-.themebtn{float:right;font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer}
+.btn{font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer}
+.langsw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.langsw button{font:inherit;font-size:.85rem;font-weight:600;background:none;border:0;color:var(--muted);padding:4px 10px;cursor:pointer}
+.langsw button[aria-pressed="true"]{background:#2C654F;color:#fff}
 </style>
 </head>
 <body>
 <div class="topbar"></div>
 <header>
   <div class="wrap">
-    <button class="themebtn" id="themebtn" type="button">Tema</button>
-    <a href="https://22q13.org.es" target="_blank" rel="noopener"><img class="logo" src="https://22q13.org.es/wp-content/uploads/2023/10/logo-22q13.png" alt="Asociación Síndrome Phelan-McDermid"></a>
-    <p class="kicker">Boletín cuatrimestral · abril, agosto y diciembre</p>
-    <h1>Phelan-McDermid · SHANK3 · 22q13 en la red</h1>
-    <p class="meta" id="meta">Cargando…</p>
+    <div class="tools">
+      <div class="langsw" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="btn" id="themebtn" type="button" data-i18n="theme">Tema</button>
+    </div>
+    <img class="logo" src="assets/pmsgo-logo.svg" alt="Phelan-McDermid Syndrome Global Organization (PMS GO)">
+    <p class="kicker" data-i18n="kicker">Boletín cuatrimestral · abril, agosto y diciembre</p>
+    <h1 data-i18n="h1">Phelan-McDermid · SHANK3 · 22q13 en la red</h1>
+    <p class="meta" id="meta">…</p>
     <div class="legend">
-      <span><i class="sw" style="background:var(--today)"></i> Nuevo en esta edición</span>
-      <span><i class="sw" style="background:var(--card)"></i> Ya conocido</span>
+      <span><i class="sw" style="background:var(--new-bg);border-color:var(--new-accent)"></i> <span data-i18n="legNew">Nuevo en esta edición</span></span>
+      <span><i class="sw" style="background:var(--card)"></i> <span data-i18n="legOld">Ya conocido</span></span>
     </div>
   </div>
 </header>
@@ -107,43 +111,42 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   <div class="stats" id="stats"></div>
 
   <section id="edicion">
-    <h2 id="ed-title">Edición actual</h2>
+    <h2 id="ed-title" data-i18n="edCurrent">Edición actual</h2>
     <div class="intro" id="ed-intro" hidden></div>
   </section>
 
   <section id="novedades">
-    <h2>Novedades</h2>
-    <p class="sub">Webs y perfiles encontrados por primera vez desde la edición anterior. Se revisa cada cuatro meses.</p>
+    <h2 data-i18n="newsH">Novedades</h2>
+    <p class="sub" data-i18n="newsSub">Webs y perfiles encontrados por primera vez desde la edición anterior. Se revisa cada cuatro meses.</p>
     <div class="list" id="new-list"></div>
   </section>
 
   <section id="directorio">
-    <h2>Directorio completo</h2>
-    <p class="sub">Todas las webs y redes sociales encontradas, agrupadas por idioma.</p>
+    <h2 data-i18n="dirH">Directorio completo</h2>
+    <p class="sub" data-i18n="dirSub">Todas las webs y redes sociales encontradas, agrupadas por idioma.</p>
     <div class="controls">
-      <input id="q" type="search" placeholder="Buscar por nombre, país, descripción…" aria-label="Buscar">
-      <select id="f-topic" aria-label="Tema"><option value="">Todos los temas</option><option>PMS</option><option>SHANK3</option><option>22q13</option></select>
-      <select id="f-lang" aria-label="Idioma"><option value="">Todos los idiomas</option></select>
-      <select id="f-type" aria-label="Tipo"><option value="">Todos los tipos</option></select>
+      <input id="q" type="search" data-i18n-ph="search" placeholder="Buscar por nombre, país, descripción…" aria-label="Buscar">
+      <select id="f-topic"><option value="" data-i18n="allTopics">Todos los temas</option><option>PMS</option><option>SHANK3</option><option>22q13</option></select>
+      <select id="f-lang"></select>
+      <select id="f-type"></select>
     </div>
     <div id="dir"></div>
   </section>
 
   <section id="archivo">
-    <h2>Ediciones anteriores</h2>
+    <h2 data-i18n="archH">Ediciones anteriores</h2>
     <div id="arch"></div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    Recopilación automática a partir de búsquedas públicas en internet. «Nuevo» significa que la búsqueda lo ha encontrado por primera vez esa fecha, no necesariamente que se haya creado ese día. Si ves un enlace roto o falta alguna página, escríbenos.
+  <div class="wrap" data-i18n="footer">
+    Un boletín de PMS GO (Phelan-McDermid Syndrome Global Organization). Recopilación automática a partir de búsquedas públicas en internet. «Nuevo» significa que la búsqueda lo ha encontrado por primera vez esa fecha, no necesariamente que se haya creado ese día. Si ves un enlace roto o falta alguna página, escríbenos.
   </div>
 </footer>
 
 <script>
 (function(){
-  // Tema claro/oscuro recordado por visitante
   var root=document.documentElement;
   try{var t=localStorage.getItem('tema'); if(t) root.setAttribute('data-theme',t);}catch(e){}
   document.getElementById('themebtn').onclick=function(){
@@ -152,90 +155,150 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
     try{localStorage.setItem('tema',n);}catch(e){}
   };
 
-  var TYPES={web:'Web',facebook:'Facebook',instagram:'Instagram',x:'X / Twitter',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',reddit:'Reddit',blog:'Blog',podcast:'Podcast',registro:'Registro de pacientes',investigacion:'Investigación',otro:'Otra red'};
-  var langName, regName;
-  try{langName=new Intl.DisplayNames(['es'],{type:'language'});regName=new Intl.DisplayNames(['es'],{type:'region'});}catch(e){}
-  function lang(c){try{return langName?langName.of(c):c;}catch(e){return c;}}
-  function region(c){if(!c||c==='INT')return 'Internacional';try{return regName?regName.of(c):c;}catch(e){return c;}}
+  var T={
+    es:{theme:'Tema',kicker:'Boletín cuatrimestral · abril, agosto y diciembre',h1:'Phelan-McDermid · SHANK3 · 22q13 en la red',
+      legNew:'Nuevo en esta edición',legOld:'Ya conocido',edCurrent:'Edición actual',newsH:'Novedades',
+      newsSub:'Webs y perfiles encontrados por primera vez desde la edición anterior. Se revisa cada cuatro meses.',
+      dirH:'Directorio completo',dirSub:'Todas las webs y redes sociales encontradas, agrupadas por idioma.',
+      search:'Buscar por nombre, país, descripción…',allTopics:'Todos los temas',allLangs:'Todos los idiomas',allTypes:'Todos los tipos',
+      archH:'Ediciones anteriores',
+      footer:'Un boletín de PMS GO (Phelan-McDermid Syndrome Global Organization). Recopilación automática a partir de búsquedas públicas en internet. «Nuevo» significa que la búsqueda lo ha encontrado por primera vez esa fecha, no necesariamente que se haya creado ese día. Si ves un enlace roto o falta alguna página, escríbenos.',
+      edition:'Edición',lastReview:'Última revisión',sites:'webs y perfiles',langs:'idiomas',newEd:'nuevos en esta edición',
+      emptyNew:'En esta revisión no ha aparecido nada nuevo. La próxima búsqueda será dentro de cuatro meses.',
+      noResults:'No hay resultados con esos filtros.',firstEd:'Esta es la primera edición.',news:'novedades',
+      badge:'NUEVO',created:'creado',seen:'visto',intl:'Internacional',loadErr:'No se han podido cargar los datos.',
+      types:{web:'Web',facebook:'Facebook',instagram:'Instagram',x:'X / Twitter',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',reddit:'Reddit',blog:'Blog',podcast:'Podcast',registro:'Registro de pacientes',investigacion:'Investigación',otro:'Otra red'}},
+    en:{theme:'Theme',kicker:'Four-monthly bulletin · April, August and December',h1:'Phelan-McDermid · SHANK3 · 22q13 on the web',
+      legNew:'New in this edition',legOld:'Already listed',edCurrent:'Current edition',newsH:"What's new",
+      newsSub:'Websites and profiles found for the first time since the previous edition. Reviewed every four months.',
+      dirH:'Full directory',dirSub:'Every website and social media profile found, grouped by language.',
+      search:'Search by name, country, description…',allTopics:'All topics',allLangs:'All languages',allTypes:'All types',
+      archH:'Previous editions',
+      footer:'A PMS GO (Phelan-McDermid Syndrome Global Organization) bulletin. Compiled automatically from public internet searches. "New" means the search found it for the first time on that date, not necessarily that it was created then. If you spot a broken link or a missing page, let us know.',
+      edition:'Edition',lastReview:'Last review',sites:'websites and profiles',langs:'languages',newEd:'new in this edition',
+      emptyNew:'Nothing new turned up in this review. The next search will be in four months.',
+      noResults:'No results match those filters.',firstEd:'This is the first edition.',news:'new items',
+      badge:'NEW',created:'created',seen:'seen',intl:'International',loadErr:'The data could not be loaded.',
+      types:{web:'Website',facebook:'Facebook',instagram:'Instagram',x:'X / Twitter',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',reddit:'Reddit',blog:'Blog',podcast:'Podcast',registro:'Patient registry',investigacion:'Research',otro:'Other'}}
+  };
+
+  var L=(function(){
+    var p=new URLSearchParams(location.search).get('lang'); if(p==='es'||p==='en')return p;
+    try{var s=localStorage.getItem('idioma'); if(s==='es'||s==='en')return s;}catch(e){}
+    return /^es\b/i.test(navigator.language||'')?'es':'en';
+  })();
+  var DATA=null, EDS=null;
+
+  function tr(k){return T[L][k];}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function fmt(d){var x=new Date(d+'T12:00:00');return x.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
-  function daysBetween(a,b){return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);}
+  function dn(type){try{return new Intl.DisplayNames([L],{type:type});}catch(e){return null;}}
+  var langName, regName;
+  function lang(c){try{return langName?langName.of(c):c;}catch(e){return c;}}
+  function region(c){if(!c||c==='INT')return tr('intl');try{return regName?regName.of(c):c;}catch(e){return c;}}
+  function fmt(d){var x=new Date(d+'T12:00:00');return x.toLocaleDateString(L==='es'?'es-ES':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+  function nm(e){return L==='en'&&e.name_en?e.name_en:e.name;}
+  function ds(e){return L==='en'&&e.description_en?e.description_en:e.description;}
+  function rs(x){return L==='en'&&x.resumen_en?x.resumen_en:x.resumen;}
+
+  function applyStatic(){
+    root.lang=L;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=tr(el.getAttribute('data-i18n'));});
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=tr(el.getAttribute('data-i18n-ph'));el.setAttribute('aria-label',tr(el.getAttribute('data-i18n-ph')));});
+    document.querySelectorAll('.langsw button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===L?'true':'false');});
+    document.title=(L==='es'?'Boletín Phelan-McDermid':'Phelan-McDermid Bulletin')+' · PMS GO';
+    langName=dn('language'); regName=dn('region');
+  }
+  document.querySelectorAll('.langsw button').forEach(function(b){
+    b.onclick=function(){
+      L=b.getAttribute('data-lang');
+      try{localStorage.setItem('idioma',L);}catch(e){}
+      var u=new URL(location.href); u.searchParams.set('lang',L); history.replaceState(null,'',u);
+      applyStatic(); if(DATA)render();
+    };
+  });
+  applyStatic();
 
   Promise.all([
     fetch('data/sitios.json',{cache:'no-store'}).then(function(r){return r.json();}),
     fetch('data/ediciones.json',{cache:'no-store'}).then(function(r){return r.json();})
-  ]).then(function(res){render(res[0],res[1]);}).catch(function(){
-    document.getElementById('meta').textContent='No se han podido cargar los datos.';
+  ]).then(function(res){DATA=res[0];EDS=res[1];render();}).catch(function(){
+    document.getElementById('meta').textContent=tr('loadErr');
   });
 
-  function render(data,eds){
+  function render(){
+    var data=DATA, eds=EDS;
     var today=data.actualizado.slice(0,10);
-    var eds0=eds.ediciones.slice().sort(function(a,b){return b.fecha.localeCompare(a.fecha);});
-    var prev=eds0.length>1?eds0[1].fecha:'0000-00-00';
+    var ed=eds.ediciones.slice().sort(function(a,b){return b.fecha.localeCompare(a.fecha);});
+    var prev=ed.length>1?ed[1].fecha:'0000-00-00';
+    var cur=ed[0];
     var entries=data.entradas.map(function(e){
       // Cuatrimestral: «nuevo» = encontrado desde la edición anterior
       e._new=!e.inicial&&e.first_seen>prev&&e.first_seen<=today;
-      e._today=e._new;
       return e;
     });
-    var fresh=entries.filter(function(e){return e._new;}).sort(function(a,b){return b.first_seen.localeCompare(a.first_seen);});
-    var ed=eds.ediciones.slice().sort(function(a,b){return b.fecha.localeCompare(a.fecha);});
-    var cur=ed[0];
+    var fresh=entries.filter(function(e){return e._new;}).sort(function(a,b){return b.first_seen.localeCompare(a.first_seen)||nm(a).localeCompare(nm(b),L);});
 
-    document.getElementById('meta').innerHTML=(cur?'<strong>Edición nº '+cur.numero+'</strong> · '+esc(fmt(cur.fecha))+' · ':'')+'Última revisión: '+esc(fmt(today));
+    document.getElementById('meta').innerHTML=(cur?'<strong>'+tr('edition')+' nº '+cur.numero+'</strong> · '+esc(fmt(cur.fecha))+' · ':'')+tr('lastReview')+': '+esc(fmt(today));
     var langs={}; entries.forEach(function(e){langs[e.language]=1;});
     document.getElementById('stats').innerHTML=
-      stat(entries.length,'webs y perfiles')+
-      stat(Object.keys(langs).length,'idiomas')+
-      stat(fresh.length,'nuevos en esta edición','new');
+      stat(entries.length,tr('sites'))+
+      stat(Object.keys(langs).length,tr('langs'))+
+      stat(fresh.length,tr('newEd'),'new');
 
+    var intro=document.getElementById('ed-intro');
     if(cur){
-      document.getElementById('ed-title').textContent='Edición nº '+cur.numero+' — '+fmt(cur.fecha);
-      if(cur.resumen){var i=document.getElementById('ed-intro');i.hidden=false;i.innerHTML=esc(cur.resumen).replace(/\n/g,'<br>');}
+      document.getElementById('ed-title').textContent=tr('edition')+' nº '+cur.numero+' — '+fmt(cur.fecha);
+      if(rs(cur)){intro.hidden=false;intro.innerHTML=esc(rs(cur)).replace(/\n/g,'<br>');}
     }
-    document.getElementById('new-list').innerHTML=fresh.length?fresh.map(card).join(''):'<p class="empty">En esta revisión no ha aparecido nada nuevo. La próxima búsqueda será dentro de cuatro meses.</p>';
+    document.getElementById('new-list').innerHTML=fresh.length?fresh.map(card).join(''):'<p class="empty">'+esc(tr('emptyNew'))+'</p>';
 
-    // Filtros
+    // Filtros (se reconstruyen al cambiar de idioma, conservando la selección)
     var fl=document.getElementById('f-lang'), ft=document.getElementById('f-type');
-    Object.keys(langs).sort(function(a,b){return lang(a).localeCompare(lang(b),'es');}).forEach(function(c){fl.insertAdjacentHTML('beforeend','<option value="'+esc(c)+'">'+esc(lang(c))+'</option>');});
+    var keepL=fl.value, keepT=ft.value;
+    fl.innerHTML='<option value="">'+esc(tr('allLangs'))+'</option>';
+    ft.innerHTML='<option value="">'+esc(tr('allTypes'))+'</option>';
+    Object.keys(langs).sort(function(a,b){return lang(a).localeCompare(lang(b),L);}).forEach(function(c){fl.insertAdjacentHTML('beforeend','<option value="'+esc(c)+'">'+esc(lang(c))+'</option>');});
     var types={}; entries.forEach(function(e){types[e.type]=1;});
-    Object.keys(types).forEach(function(t){ft.insertAdjacentHTML('beforeend','<option value="'+esc(t)+'">'+esc(TYPES[t]||t)+'</option>');});
-    ['q','f-topic','f-lang','f-type'].forEach(function(id){document.getElementById(id).addEventListener('input',drawDir);});
+    Object.keys(types).forEach(function(t){ft.insertAdjacentHTML('beforeend','<option value="'+esc(t)+'">'+esc(tr('types')[t]||t)+'</option>');});
+    fl.value=keepL; ft.value=keepT;
+    fl.setAttribute('aria-label',tr('allLangs')); ft.setAttribute('aria-label',tr('allTypes')); document.getElementById('f-topic').setAttribute('aria-label',tr('allTopics'));
+    ['q','f-topic','f-lang','f-type'].forEach(function(id){document.getElementById(id).oninput=drawDir;});
     function drawDir(){
       var q=document.getElementById('q').value.toLowerCase().trim(), tp=document.getElementById('f-topic').value, lg=fl.value, ty=ft.value;
       var list=entries.filter(function(e){
         if(tp&&(e.topics||[]).indexOf(tp)<0)return false;
         if(lg&&e.language!==lg)return false;
         if(ty&&e.type!==ty)return false;
-        if(q&&(e.name+' '+e.description+' '+e.url+' '+region(e.country)+' '+lang(e.language)).toLowerCase().indexOf(q)<0)return false;
+        if(q&&(e.name+' '+(e.name_en||'')+' '+e.description+' '+(e.description_en||'')+' '+e.url+' '+region(e.country)+' '+lang(e.language)).toLowerCase().indexOf(q)<0)return false;
         return true;
       });
       var groups={}; list.forEach(function(e){(groups[e.language]=groups[e.language]||[]).push(e);});
       var keys=Object.keys(groups).sort(function(a,b){return groups[b].length-groups[a].length;});
       document.getElementById('dir').innerHTML=keys.length?keys.map(function(k){
-        var g=groups[k].sort(function(a,b){return (b._new-a._new)||a.name.localeCompare(b.name,'es');});
+        var g=groups[k].sort(function(a,b){return (b._new-a._new)||nm(a).localeCompare(nm(b),L);});
         return '<h3 class="group-title">'+esc(lang(k))+' ('+g.length+')</h3><div class="list">'+g.map(card).join('')+'</div>';
-      }).join(''):'<p class="empty">No hay resultados con esos filtros.</p>';
+      }).join(''):'<p class="empty">'+esc(tr('noResults'))+'</p>';
     }
     drawDir();
 
     // Archivo
     var byUrl={}; entries.forEach(function(e){byUrl[e.url]=e;});
     document.getElementById('arch').innerHTML=ed.length>1?ed.slice(1).map(function(x){
-      var items=(x.nuevas||[]).map(function(u){var e=byUrl[u];return e?'<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(e.name)+'</a> — '+esc(lang(e.language))+'</li>':'';}).join('');
-      return '<details class="edition"><summary>Nº '+x.numero+' · '+esc(fmt(x.fecha))+' · '+(x.nuevas||[]).length+' novedades</summary>'+(x.resumen?'<p>'+esc(x.resumen)+'</p>':'')+(items?'<ul>'+items+'</ul>':'')+'</details>';
-    }).join(''):'<p class="empty">Esta es la primera edición.</p>';
+      var items=(x.nuevas||[]).map(function(u){var e=byUrl[u];return e?'<li><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(nm(e))+'</a> — '+esc(lang(e.language))+'</li>':'';}).join('');
+      return '<details class="edition"><summary>Nº '+x.numero+' · '+esc(fmt(x.fecha))+' · '+(x.nuevas||[]).length+' '+tr('news')+'</summary>'+(rs(x)?'<p>'+esc(rs(x))+'</p>':'')+(items?'<ul>'+items+'</ul>':'')+'</details>';
+    }).join(''):'<p class="empty">'+esc(tr('firstEd'))+'</p>';
   }
   function stat(n,l,c){return '<div class="stat '+(c||'')+'"><b>'+n+'</b><small>'+esc(l)+'</small></div>';}
   function card(e){
-    var cls='item'+(e._today?' is-new is-today':e._new?' is-new':'');
-    var badge=e._today?'<span class="badge">NUEVO</span>':e._new?'<span class="badge">NUEVO</span>':'';
-    return '<article class="'+cls+'"><h3><a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(e.name)+'</a></h3>'+
-      (e.description?'<p>'+esc(e.description)+'</p>':'')+
-      '<div class="tags">'+badge+'<span class="tag">'+esc(TYPES[e.type]||e.type)+'</span><span class="tag">'+esc(lang(e.language))+'</span><span class="tag">'+esc(region(e.country))+'</span>'+
+    var cls='item'+(e._new?' is-new':'');
+    var badge=e._new?'<span class="badge">'+tr('badge')+'</span>':'';
+    var d=ds(e);
+    return '<article class="'+cls+'"><h3><a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(nm(e))+'</a></h3>'+
+      (d?'<p>'+esc(d)+'</p>':'')+
+      '<div class="tags">'+badge+'<span class="tag">'+esc(tr('types')[e.type]||e.type)+'</span><span class="tag">'+esc(lang(e.language))+'</span><span class="tag">'+esc(region(e.country))+'</span>'+
       (e.topics||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+
-      (e.created?'<span class="tag">creado '+esc(e.created)+'</span>':'')+
-      (e._new?'<span class="tag">visto '+esc(e.first_seen)+'</span>':'')+'</div></article>';
+      (e.created?'<span class="tag">'+tr('created')+' '+esc(e.created)+'</span>':'')+
+      (e._new?'<span class="tag">'+tr('seen')+' '+esc(e.first_seen)+'</span>':'')+'</div></article>';
   }
 })();
 </script>

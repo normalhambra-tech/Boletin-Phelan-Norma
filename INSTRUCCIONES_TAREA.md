@@ -15,8 +15,10 @@ Esta tarea se ejecuta **cada 4 meses** (18 de abril, 18 de agosto y 18 de diciem
    ```json
    {"name": "...", "url": "https://...", "type": "web|facebook|instagram|x|youtube|tiktok|linkedin|reddit|blog|podcast|registro|investigacion|otro",
     "language": "código ISO 639-1", "country": "ISO 3166 alfa-2 o INT", "topics": ["PMS","SHANK3","22q13"],
-    "description": "una frase corta en español", "created": "AAAA-MM, AAAA o null", "first_seen": "AAAA-MM-DD (hoy)"}
+    "description": "una frase corta en español", "created": "AAAA-MM, AAAA o null", "first_seen": "AAAA-MM-DD (hoy)",
+    "name_en": "nombre en inglés", "description_en": "la misma frase en inglés"}
    ```
+   La web es bilingüe (español/inglés): `name_en` y `description_en` son obligatorios. En `name_en` traduce solo las partes en español y deja los nombres propios en su idioma original.
    No pongas `"inicial": true` en las entradas nuevas: esa marca es solo para el listado de partida y hace que no salgan resaltadas.
 5. Pon en `actualizado` la fecha y hora de hoy (`AAAA-MM-DDTHH:MM`), aunque no haya novedades. Guarda el JSON en UTF-8 y comprueba que sigue siendo válido.
 
@@ -24,7 +26,7 @@ Esta tarea se ejecuta **cada 4 meses** (18 de abril, 18 de agosto y 18 de diciem
 
 En cada revisión añade una edición a `data/ediciones.json` → `ediciones`:
 ```json
-{"numero": <anterior + 1>, "fecha": "AAAA-MM-DD", "resumen": "3-5 frases en español con lo más destacado del periodo", "nuevas": ["urls con first_seen posterior a la edición anterior"]}
+{"numero": <anterior + 1>, "fecha": "AAAA-MM-DD", "resumen": "3-5 frases en español con lo más destacado del periodo", "resumen_en": "el mismo resumen en inglés", "nuevas": ["urls con first_seen posterior a la edición anterior"]}
 ```
 Si ya existe una edición con la fecha de hoy, actualízala en vez de duplicarla.
 

@@ -113,7 +113,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
 
   <section id="novedades">
     <h2>Novedades</h2>
-    <p class="sub">Webs y perfiles encontrados por primera vez en la última revisión. Se revisa cada cuatro meses.</p>
+    <p class="sub">Webs y perfiles encontrados por primera vez desde la edición anterior. Se revisa cada cuatro meses.</p>
     <div class="list" id="new-list"></div>
   </section>
 
@@ -170,11 +170,12 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
 
   function render(data,eds){
     var today=data.actualizado.slice(0,10);
+    var eds0=eds.ediciones.slice().sort(function(a,b){return b.fecha.localeCompare(a.fecha);});
+    var prev=eds0.length>1?eds0[1].fecha:'0000-00-00';
     var entries=data.entradas.map(function(e){
-      var age=daysBetween(e.first_seen,today);
-      // Cuatrimestral: «nuevo» = encontrado en la última revisión
-      e._today=!e.inicial&&age===0;
-      e._new=e._today;
+      // Cuatrimestral: «nuevo» = encontrado desde la edición anterior
+      e._new=!e.inicial&&e.first_seen>prev&&e.first_seen<=today;
+      e._today=e._new;
       return e;
     });
     var fresh=entries.filter(function(e){return e._new;}).sort(function(a,b){return b.first_seen.localeCompare(a.first_seen);});

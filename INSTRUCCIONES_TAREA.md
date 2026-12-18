@@ -1,15 +1,15 @@
-# Instrucciones de la tarea diaria del boletín
+# Instrucciones de la revisión cuatrimestral del boletín
 
-Esta tarea se ejecuta **cada mañana** en el PC de Norma. Carpeta del proyecto:
+Esta tarea se ejecuta **cada 4 meses** (18 de abril, 18 de agosto y 18 de diciembre) en el PC de Norma. Carpeta del proyecto:
 `C:\Users\norma\22q13 org\newsletter-pms`
 
-## 1. Buscar novedades (todos los días)
+## 1. Buscar novedades
 
 1. Lee `data/sitios.json`. Contiene `actualizado` (fecha ISO) y `entradas` (lista). Toda URL que ya esté ahí se considera conocida.
-2. Busca en internet (WebSearch; WebFetch si hace falta comprobar una página) webs y perfiles de redes sociales sobre el **síndrome de Phelan-McDermid**, **SHANK3** y la **deleción 22q13**, en **todos los idiomas**. Rota idiomas y redes cada día para cubrirlo todo a lo largo de la semana. Como mínimo:
+2. Busca en internet (WebSearch; WebFetch si hace falta comprobar una página) webs y perfiles de redes sociales sobre el **síndrome de Phelan-McDermid**, **SHANK3** y la **deleción 22q13**, en **todos los idiomas**. Como la revisión es cada 4 meses, cubre en la misma pasada todos los idiomas y redes. Como mínimo:
    - Inglés, español, portugués, francés, italiano, alemán, neerlandés, lenguas nórdicas, polaco, ruso/ucraniano, turco, hebreo, árabe, japonés, chino y coreano (usa el nombre del síndrome en cada idioma y en su propio alfabeto).
    - Redes: Facebook (páginas y grupos), Instagram, TikTok, YouTube, X, LinkedIn, Reddit, Bluesky/Threads, podcasts, blogs de familias.
-   - Prioriza lo **reciente** (búsquedas con el año en curso, «nuevo», «lanza», «crea», noticias de la semana).
+   - Prioriza lo publicado **desde la revisión anterior** (búsquedas con el año y los meses del periodo, «nuevo», «lanza», «crea», noticias).
 3. Añade solo lo que **no esté ya** en `entradas` (compara la URL normalizada: sin `www.`, sin barra final, sin parámetros de seguimiento). **Nunca inventes una URL**: solo URLs vistas en resultados de búsqueda o abiertas.
 4. Cada entrada nueva lleva exactamente estas claves:
    ```json
@@ -20,11 +20,11 @@ Esta tarea se ejecuta **cada mañana** en el PC de Norma. Carpeta del proyecto:
    No pongas `"inicial": true` en las entradas nuevas: esa marca es solo para el listado de partida y hace que no salgan resaltadas.
 5. Pon en `actualizado` la fecha y hora de hoy (`AAAA-MM-DDTHH:MM`), aunque no haya novedades. Guarda el JSON en UTF-8 y comprueba que sigue siendo válido.
 
-## 2. Edición semanal (solo los miércoles)
+## 2. Edición (una por revisión)
 
-Si hoy es **miércoles**, añade una edición a `data/ediciones.json` → `ediciones`:
+En cada revisión añade una edición a `data/ediciones.json` → `ediciones`:
 ```json
-{"numero": <anterior + 1>, "fecha": "AAAA-MM-DD", "resumen": "3-5 frases en español con lo más destacado de la semana", "nuevas": ["urls con first_seen de los últimos 7 días"]}
+{"numero": <anterior + 1>, "fecha": "AAAA-MM-DD", "resumen": "3-5 frases en español con lo más destacado del periodo", "nuevas": ["urls con first_seen posterior a la edición anterior"]}
 ```
 Si ya existe una edición con la fecha de hoy, actualízala en vez de duplicarla.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boletín Phelan-McDermid</title>
-<meta name="description" content="Boletín semanal con las webs y redes sociales sobre el síndrome de Phelan-McDermid, SHANK3 y 22q13 en todos los idiomas. Se actualiza cada mañana y sale edición nueva cada miércoles.">
+<meta name="description" content="Boletín cuatrimestral con las webs y redes sociales sobre el síndrome de Phelan-McDermid, SHANK3 y 22q13 en todos los idiomas. Sale una edición nueva cada cuatro meses: en abril, agosto y diciembre.">
 <link rel="icon" href="https://22q13.org.es/wp-content/uploads/2023/11/cropped-isotipo_ASPM-32x32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,12 +93,11 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   <div class="wrap">
     <button class="themebtn" id="themebtn" type="button">Tema</button>
     <a href="https://22q13.org.es" target="_blank" rel="noopener"><img class="logo" src="https://22q13.org.es/wp-content/uploads/2023/10/logo-22q13.png" alt="Asociación Síndrome Phelan-McDermid"></a>
-    <p class="kicker">Boletín semanal · sale cada miércoles</p>
+    <p class="kicker">Boletín cuatrimestral · abril, agosto y diciembre</p>
     <h1>Phelan-McDermid · SHANK3 · 22q13 en la red</h1>
     <p class="meta" id="meta">Cargando…</p>
     <div class="legend">
-      <span><i class="sw" style="background:var(--today)"></i> Encontrado hoy</span>
-      <span><i class="sw" style="background:var(--new-accent)"></i> Nuevo en los últimos 7 días</span>
+      <span><i class="sw" style="background:var(--today)"></i> Nuevo en esta edición</span>
       <span><i class="sw" style="background:var(--card)"></i> Ya conocido</span>
     </div>
   </div>
@@ -108,13 +107,13 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   <div class="stats" id="stats"></div>
 
   <section id="edicion">
-    <h2 id="ed-title">Edición de esta semana</h2>
+    <h2 id="ed-title">Edición actual</h2>
     <div class="intro" id="ed-intro" hidden></div>
   </section>
 
   <section id="novedades">
     <h2>Novedades</h2>
-    <p class="sub">Webs y perfiles que la búsqueda diaria ha encontrado por primera vez en los últimos 7 días. Se revisa todas las mañanas.</p>
+    <p class="sub">Webs y perfiles encontrados por primera vez en la última revisión. Se revisa cada cuatro meses.</p>
     <div class="list" id="new-list"></div>
   </section>
 
@@ -173,8 +172,9 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
     var today=data.actualizado.slice(0,10);
     var entries=data.entradas.map(function(e){
       var age=daysBetween(e.first_seen,today);
+      // Cuatrimestral: «nuevo» = encontrado en la última revisión
       e._today=!e.inicial&&age===0;
-      e._new=!e.inicial&&age>=0&&age<7;
+      e._new=e._today;
       return e;
     });
     var fresh=entries.filter(function(e){return e._new;}).sort(function(a,b){return b.first_seen.localeCompare(a.first_seen);});
@@ -186,14 +186,13 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
     document.getElementById('stats').innerHTML=
       stat(entries.length,'webs y perfiles')+
       stat(Object.keys(langs).length,'idiomas')+
-      stat(entries.filter(function(e){return e._today;}).length,'encontrados hoy','new')+
-      stat(fresh.length,'nuevos esta semana','new');
+      stat(fresh.length,'nuevos en esta edición','new');
 
     if(cur){
       document.getElementById('ed-title').textContent='Edición nº '+cur.numero+' — '+fmt(cur.fecha);
       if(cur.resumen){var i=document.getElementById('ed-intro');i.hidden=false;i.innerHTML=esc(cur.resumen).replace(/\n/g,'<br>');}
     }
-    document.getElementById('new-list').innerHTML=fresh.length?fresh.map(card).join(''):'<p class="empty">Esta semana todavía no ha aparecido nada nuevo. La búsqueda se repite cada mañana.</p>';
+    document.getElementById('new-list').innerHTML=fresh.length?fresh.map(card).join(''):'<p class="empty">En esta revisión no ha aparecido nada nuevo. La próxima búsqueda será dentro de cuatro meses.</p>';
 
     // Filtros
     var fl=document.getElementById('f-lang'), ft=document.getElementById('f-type');
@@ -229,7 +228,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   function stat(n,l,c){return '<div class="stat '+(c||'')+'"><b>'+n+'</b><small>'+esc(l)+'</small></div>';}
   function card(e){
     var cls='item'+(e._today?' is-new is-today':e._new?' is-new':'');
-    var badge=e._today?'<span class="badge">NUEVO HOY</span>':e._new?'<span class="badge">NUEVO</span>':'';
+    var badge=e._today?'<span class="badge">NUEVO</span>':e._new?'<span class="badge">NUEVO</span>':'';
     return '<article class="'+cls+'"><h3><a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(e.name)+'</a></h3>'+
       (e.description?'<p>'+esc(e.description)+'</p>':'')+
       '<div class="tags">'+badge+'<span class="tag">'+esc(TYPES[e.type]||e.type)+'</span><span class="tag">'+esc(lang(e.language))+'</span><span class="tag">'+esc(region(e.country))+'</span>'+

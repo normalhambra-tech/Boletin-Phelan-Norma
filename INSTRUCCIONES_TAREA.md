@@ -19,8 +19,14 @@ Esta tarea se ejecuta **cada 4 meses** (18 de abril, 18 de agosto y 18 de diciem
     "name_en": "nombre en inglés", "description_en": "la misma frase en inglés"}
    ```
    La web es bilingüe (español/inglés): `name_en` y `description_en` son obligatorios. En `name_en` traduce solo las partes en español y deja los nombres propios en su idioma original.
+5. Cada entrada nueva lleva también `"categorias"`: de 1 a 3 claves, la más relevante primero, elegidas solo de esta lista (son los filtros de «Temática» de la web):
+   `investigacion`, `articulo-revista` (artículo en revista científica o médica), `ensayo-clinico`, `terapias` (fármacos, terapia génica, empresas), `noticia`, `boletin` (boletines y novedades periódicas), `entrevista-familias` (entrevistas, testimonios o historias de familias), `entrevista-medicos`, `entrevista-investigadores`, `guia-practica` (guías clínicas, protocolos, tarjetas de emergencia, guías para familias), `ficha-informativa` (información general), `asociacion`, `comunidad` (grupos y cuentas en redes), `recaudacion`, `eventos`, `clinica` (consultas, unidades y centros), `podcast-video`.
+   Usa las categorías de entrevista solo si el título o la descripción lo indican.
+6. Si la entrada es un artículo de una revista científica (no una noticia sobre él, ni un preprint), añade también `"revista"`:
+   `{"journal": "nombre de la revista", "issn": "xxxx-xxxx o null", "year": año o null, "sjr": valor SJR o null, "quartile": "Q1".."Q4" o null, "sjr_year": año del SJR o null}`.
+   El SJR y el cuartil se toman de SCImago (scimagojr.com) con WebSearch. **Nunca te inventes la cifra**: si no la puedes confirmar, pon `null`. La web ordena las publicaciones por este valor.
    No pongas `"inicial": true` en las entradas nuevas: esa marca es solo para el listado de partida y hace que no salgan resaltadas.
-5. Pon en `actualizado` la fecha y hora de hoy (`AAAA-MM-DDTHH:MM`), aunque no haya novedades. Guarda el JSON en UTF-8 y comprueba que sigue siendo válido.
+7. Pon en `actualizado` la fecha y hora de hoy (`AAAA-MM-DDTHH:MM`), aunque no haya novedades. Guarda el JSON en UTF-8 y comprueba que sigue siendo válido.
 
 ## 2. Edición (una por revisión)
 

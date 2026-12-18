@@ -93,6 +93,38 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
 .item.is-new{background:#eef8fb;border-color:#bfe3ec;border-left-color:#8BCDDE}
 details.edition{background:#ffffff}
 details.edition a{color:#2C654F}
+
+/* Buscador con filtros combinables */
+.finder{background:#ffffff;border:1px solid #e6e1d3;border-radius:12px;padding:14px 16px;margin:0 0 16px;color:#171717;--muted:#5a636e;--line:#e6e1d3;--card:#fff;--ink:#171717}
+.finder .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.finder input[type=search],.finder select{font:inherit;font-size:.92rem;padding:8px 14px;border-radius:999px;border:1px solid #d9d3c2;background:#fff;color:#171717;min-width:0}
+.finder input[type=search]{flex:1 1 260px}
+.flabel{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2C654F;margin:14px 0 6px}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cat{font:inherit;font-size:.85rem;border:1px solid #cfe0d7;background:#f4f8f5;color:#2C654F;border-radius:999px;padding:4px 12px;cursor:pointer}
+.cat small{color:#5a636e;margin-left:4px}
+.cat[aria-pressed="true"]{background:#2C654F;border-color:#2C654F;color:#fff}
+.cat[aria-pressed="true"] small{color:#D0DE8F}
+.cat:disabled{opacity:.45;cursor:default}
+.facets{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+details.facet{position:relative}
+details.facet summary{list-style:none;cursor:pointer;font-size:.9rem;font-weight:600;border:1px solid #d9d3c2;border-radius:999px;padding:6px 14px;background:#fff;color:#171717}
+details.facet summary::-webkit-details-marker{display:none}
+details.facet summary::after{content:" ▾";color:#5a636e}
+details.facet.on summary{border-color:#2C654F;background:#eef3e0}
+details.facet .opts{position:absolute;z-index:5;top:calc(100% + 4px);left:0;background:#fff;border:1px solid #d9d3c2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:8px;max-height:320px;overflow:auto;min-width:240px}
+details.facet label{display:flex;gap:8px;align-items:center;padding:3px 6px;border-radius:6px;font-size:.9rem;cursor:pointer;white-space:nowrap}
+details.facet label:hover{background:#f4f8f5}
+details.facet label small{margin-left:auto;color:#5a636e}
+.active{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:.88rem;color:#5a636e}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#2C654F;color:#fff;border:0;border-radius:999px;padding:3px 10px;font:inherit;font-size:.82rem;cursor:pointer}
+.chip::after{content:"×";font-weight:700}
+.clear{font:inherit;font-size:.82rem;background:none;border:0;color:#2C654F;text-decoration:underline;cursor:pointer}
+.count{font-weight:700;color:#171717;margin-right:6px}
+.tag.cat-tag{background:#eef3e0;color:#2C654F}
+.tag.journal{background:#171717;color:#fff}
+.tag.journal b{color:#8BCDDE}
+.rank-note{font-size:.85rem;color:var(--muted);margin:-6px 0 12px}
 </style>
 </head>
 <body>
@@ -134,12 +166,18 @@ details.edition a{color:#2C654F}
   <section id="directorio">
     <h2 data-i18n="dirH">Directorio completo</h2>
     <p class="sub" data-i18n="dirSub">Todas las webs y redes sociales encontradas, agrupadas por idioma.</p>
-    <div class="controls">
-      <input id="q" type="search" data-i18n-ph="search" placeholder="Buscar por nombre, país, descripción…" aria-label="Buscar">
-      <select id="f-topic"><option value="" data-i18n="allTopics">Todos los temas</option><option>PMS</option><option>SHANK3</option><option>22q13</option></select>
-      <select id="f-lang"></select>
-      <select id="f-type"></select>
+    <div class="finder" id="finder">
+      <div class="row">
+        <input id="q" type="search" data-i18n-ph="search" placeholder="Buscar por nombre, país, descripción…" aria-label="Buscar">
+        <select id="sort" aria-label="Ordenar"></select>
+      </div>
+      <p class="flabel" data-i18n="fCat">Temática</p>
+      <div class="cats" id="f-cat"></div>
+      <p class="flabel" data-i18n="fMore">Idioma, país y formato</p>
+      <div class="facets" id="facets"></div>
+      <div class="active" id="active"></div>
     </div>
+    <p class="rank-note" id="rank-note" hidden></p>
     <div id="dir"></div>
   </section>
 
@@ -169,7 +207,7 @@ details.edition a{color:#2C654F}
     es:{theme:'Tema',kicker:'Boletín cuatrimestral · abril, agosto y diciembre',h1:'Phelan-McDermid · SHANK3 · 22q13 en la red',
       legNew:'Nuevo en esta edición',legOld:'Ya conocido',edCurrent:'Edición actual',newsH:'Novedades',
       newsSub:'Webs y perfiles encontrados por primera vez desde la edición anterior. Se revisa cada cuatro meses.',
-      dirH:'Directorio completo',dirSub:'Todas las webs y redes sociales encontradas, agrupadas por idioma.',
+      dirH:'Directorio completo',dirSub:'Todas las webs y redes sociales encontradas. Puedes combinar varios filtros a la vez: por ejemplo, idioma español, país Argentina y entrevistas a familias.',
       search:'Buscar por nombre, país, descripción…',allTopics:'Todos los temas',allLangs:'Todos los idiomas',allTypes:'Todos los tipos',
       archH:'Ediciones anteriores',
       footer:'Un boletín de PMS GO (Phelan-McDermid Syndrome Global Organization). Recopilación automática a partir de búsquedas públicas en internet. «Nuevo» significa que la búsqueda lo ha encontrado por primera vez esa fecha, no necesariamente que se haya creado ese día. Si ves un enlace roto o falta alguna página, escríbenos.',
@@ -177,11 +215,16 @@ details.edition a{color:#2C654F}
       emptyNew:'En esta revisión no ha aparecido nada nuevo. La próxima búsqueda será dentro de cuatro meses.',
       noResults:'No hay resultados con esos filtros.',firstEd:'Esta es la primera edición.',news:'novedades',
       badge:'NUEVO',created:'creado',seen:'visto',intl:'Internacional',loadErr:'No se han podido cargar los datos.',
-      types:{web:'Web',facebook:'Facebook',instagram:'Instagram',x:'X / Twitter',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',reddit:'Reddit',blog:'Blog',podcast:'Podcast',registro:'Registro de pacientes',investigacion:'Investigación',otro:'Otra red'}},
+      types:{web:'Web',facebook:'Facebook',instagram:'Instagram',x:'X / Twitter',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',reddit:'Reddit',blog:'Blog',podcast:'Podcast',registro:'Registro de pacientes',investigacion:'Investigación',otro:'Otra red'},
+      fCat:'Temática',fMore:'Idioma, país y formato',fLang:'Idioma',fCountry:'País',fType:'Formato',fTopic:'Gen / alteración',
+      sortLang:'Agrupar por idioma',sortJournal:'Importancia de la revista',sortRecent:'Más recientes primero',sortAz:'Orden alfabético',
+      results:'resultados',clear:'Quitar todos los filtros',journal:'Revista',
+      rankNote:'Publicaciones ordenadas por la importancia científica de la revista según el SJR (SCImago Journal Rank), un indicador público. Q1 es el 25 % de revistas más influyentes de su área.',
+      cats:{'investigacion':'Investigación','articulo-revista':'Publicaciones en revistas médicas','ensayo-clinico':'Ensayos clínicos','terapias':'Terapias y fármacos','noticia':'Noticias y prensa','boletin':'Boletines informativos','entrevista-familias':'Entrevistas y testimonios de familias','entrevista-medicos':'Entrevistas a médicos','entrevista-investigadores':'Entrevistas a investigadores','guia-practica':'Guías prácticas y de manejo','ficha-informativa':'Información general','asociacion':'Asociaciones y fundaciones','comunidad':'Comunidades y grupos en redes','recaudacion':'Donaciones y recaudación','eventos':'Eventos y jornadas','clinica':'Centros clínicos y consultas','podcast-video':'Pódcast y vídeos'}},
     en:{theme:'Theme',kicker:'Four-monthly bulletin · April, August and December',h1:'Phelan-McDermid · SHANK3 · 22q13 on the web',
       legNew:'New in this edition',legOld:'Already listed',edCurrent:'Current edition',newsH:"What's new",
       newsSub:'Websites and profiles found for the first time since the previous edition. Reviewed every four months.',
-      dirH:'Full directory',dirSub:'Every website and social media profile found, grouped by language.',
+      dirH:'Full directory',dirSub:'Every website and social media profile found. You can combine several filters at once: for example Spanish language, Argentina and family interviews.',
       search:'Search by name, country, description…',allTopics:'All topics',allLangs:'All languages',allTypes:'All types',
       archH:'Previous editions',
       footer:'A PMS GO (Phelan-McDermid Syndrome Global Organization) bulletin. Compiled automatically from public internet searches. "New" means the search found it for the first time on that date, not necessarily that it was created then. If you spot a broken link or a missing page, let us know.',
@@ -189,7 +232,12 @@ details.edition a{color:#2C654F}
       emptyNew:'Nothing new turned up in this review. The next search will be in four months.',
       noResults:'No results match those filters.',firstEd:'This is the first edition.',news:'new items',
       badge:'NEW',created:'created',seen:'seen',intl:'International',loadErr:'The data could not be loaded.',
-      types:{web:'Website',facebook:'Facebook',instagram:'Instagram',x:'X / Twitter',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',reddit:'Reddit',blog:'Blog',podcast:'Podcast',registro:'Patient registry',investigacion:'Research',otro:'Other'}}
+      types:{web:'Website',facebook:'Facebook',instagram:'Instagram',x:'X / Twitter',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',reddit:'Reddit',blog:'Blog',podcast:'Podcast',registro:'Patient registry',investigacion:'Research',otro:'Other'},
+      fCat:'Topic',fMore:'Language, country and format',fLang:'Language',fCountry:'Country',fType:'Format',fTopic:'Gene / variant',
+      sortLang:'Group by language',sortJournal:'Journal importance',sortRecent:'Most recent first',sortAz:'Alphabetical',
+      results:'results',clear:'Clear all filters',journal:'Journal',
+      rankNote:'Publications sorted by the scientific importance of the journal according to SJR (SCImago Journal Rank), a public indicator. Q1 is the top 25% most influential journals in their field.',
+      cats:{'investigacion':'Research','articulo-revista':'Medical journal publications','ensayo-clinico':'Clinical trials','terapias':'Therapies and drugs','noticia':'News and press','boletin':'Newsletters','entrevista-familias':'Family interviews and stories','entrevista-medicos':'Doctor interviews','entrevista-investigadores':'Researcher interviews','guia-practica':'Practical and care guides','ficha-informativa':'General information','asociacion':'Associations and foundations','comunidad':'Online communities and groups','recaudacion':'Donations and fundraising','eventos':'Events and awareness days','clinica':'Clinics and specialist centres','podcast-video':'Podcasts and videos'}}
   };
 
   var L=(function(){
@@ -197,7 +245,86 @@ details.edition a{color:#2C654F}
     try{var s=localStorage.getItem('idioma'); if(s==='es'||s==='en')return s;}catch(e){}
     return /^es\b/i.test(navigator.language||'')?'es':'en';
   })();
-  var DATA=null, EDS=null;
+  var DATA=null, EDS=null, ENTRIES=[];
+  var CAT_ORDER=['investigacion','articulo-revista','ensayo-clinico','terapias','guia-practica','boletin','entrevista-familias','entrevista-medicos','entrevista-investigadores','noticia','ficha-informativa','asociacion','comunidad','clinica','eventos','recaudacion','podcast-video'];
+  var F={q:'',sort:'lang',cat:new Set(),lang:new Set(),country:new Set(),type:new Set(),topic:new Set()};
+  var OPEN={};
+  var FACETS=[
+    {k:'lang',label:'fLang',get:function(e){return [e.language];},name:function(v){return lang(v);}},
+    {k:'country',label:'fCountry',get:function(e){return [e.country||'INT'];},name:function(v){return region(v);}},
+    {k:'type',label:'fType',get:function(e){return [e.type];},name:function(v){return tr('types')[v]||v;}},
+    {k:'topic',label:'fTopic',get:function(e){return e.topics||[];},name:function(v){return v;}}
+  ];
+  function getCats(e){return e.categorias||[];}
+  function textOf(e){return (e.name+' '+(e.name_en||'')+' '+e.description+' '+(e.description_en||'')+' '+e.url+' '+region(e.country)+' '+lang(e.language)+' '+(e.revista&&e.revista.journal||'')+' '+getCats(e).map(function(c){return tr('cats')[c]||c;}).join(' ')).toLowerCase();}
+  function matches(e,except){
+    if(except!=='cat'&&F.cat.size&&!getCats(e).some(function(c){return F.cat.has(c);}))return false;
+    for(var i=0;i<FACETS.length;i++){var f=FACETS[i]; if(f.k!==except&&F[f.k].size&&!f.get(e).some(function(v){return F[f.k].has(v);}))return false;}
+    var q=F.q.toLowerCase().trim(); if(q&&textOf(e).indexOf(q)<0)return false;
+    return true;
+  }
+  function toggle(k,v){
+    if(F[k].has(v))F[k].delete(v); else {
+      F[k].add(v);
+      if(k==='cat'&&v==='articulo-revista'&&F.sort==='lang'){F.sort='journal';document.getElementById('sort').value='journal';}
+    }
+    drawDir();
+  }
+  function sjrOf(e){return e.revista&&typeof e.revista.sjr==='number'?e.revista.sjr:(e.revista&&e.revista.journal?-1:-2);}
+  function drawDir(){
+    var entries=ENTRIES;
+    // Temáticas (botones)
+    document.getElementById('f-cat').innerHTML=CAT_ORDER.map(function(c){
+      var n=entries.filter(function(e){return matches(e,'cat')&&getCats(e).indexOf(c)>=0;}).length;
+      var on=F.cat.has(c);
+      return '<button type="button" class="cat" data-cat="'+c+'" aria-pressed="'+on+'"'+(!n&&!on?' disabled':'')+'>'+esc(tr('cats')[c])+'<small>'+n+'</small></button>';
+    }).join('');
+    document.querySelectorAll('#f-cat .cat').forEach(function(b){b.onclick=function(){toggle('cat',b.getAttribute('data-cat'));};});
+    // Idioma, país, formato, gen (desplegables con casillas)
+    document.getElementById('facets').innerHTML=FACETS.map(function(f){
+      var counts={}; entries.forEach(function(e){if(matches(e,f.k))f.get(e).forEach(function(v){counts[v]=(counts[v]||0)+1;});});
+      F[f.k].forEach(function(v){if(!(v in counts))counts[v]=0;});
+      var vals=Object.keys(counts).sort(function(a,b){return String(f.name(a)).localeCompare(String(f.name(b)),L);});
+      var sel=F[f.k].size;
+      return '<details class="facet'+(sel?' on':'')+'" data-k="'+f.k+'"'+(OPEN[f.k]?' open':'')+'><summary>'+esc(tr(f.label))+(sel?' ('+sel+')':'')+'</summary><div class="opts">'+
+        vals.map(function(v){return '<label><input type="checkbox" value="'+esc(v)+'"'+(F[f.k].has(v)?' checked':'')+'> '+esc(f.name(v))+'<small>'+counts[v]+'</small></label>';}).join('')+'</div></details>';
+    }).join('');
+    document.querySelectorAll('details.facet').forEach(function(d){
+      var k=d.getAttribute('data-k');
+      d.ontoggle=function(){OPEN[k]=d.open; if(d.open)document.querySelectorAll('details.facet').forEach(function(o){if(o!==d)o.open=false;});};
+      d.querySelectorAll('input').forEach(function(i){i.onchange=function(){toggle(k,i.value);};});
+    });
+    // Resultados
+    var list=entries.filter(function(e){return matches(e,null);});
+    var act=[];
+    F.cat.forEach(function(v){act.push(['cat',v,tr('cats')[v]||v]);});
+    FACETS.forEach(function(f){F[f.k].forEach(function(v){act.push([f.k,v,f.name(v)]);});});
+    var a=document.getElementById('active');
+    a.innerHTML='<span class="count">'+list.length+' '+esc(tr('results'))+'</span>'+act.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'">'+esc(x[2])+'</button>';}).join('')+
+      (act.length||F.q?'<button type="button" class="clear" id="clearall">'+esc(tr('clear'))+'</button>':'');
+    a.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){var x=act[+b.getAttribute('data-i')];toggle(x[0],x[1]);};});
+    var ca=document.getElementById('clearall'); if(ca)ca.onclick=function(){['cat','lang','country','type','topic'].forEach(function(k){F[k].clear();});F.q='';document.getElementById('q').value='';drawDir();};
+    var note=document.getElementById('rank-note'); note.hidden=F.sort!=='journal'; note.textContent=tr('rankNote');
+    var byName=function(a,b){return nm(a).localeCompare(nm(b),L);};
+    var html;
+    if(!list.length){html='<p class="empty">'+esc(tr('noResults'))+'</p>';}
+    else if(F.sort==='lang'){
+      var groups={}; list.forEach(function(e){(groups[e.language]=groups[e.language]||[]).push(e);});
+      var keys=Object.keys(groups).sort(function(a,b){return groups[b].length-groups[a].length;});
+      html=keys.map(function(k){
+        var g=groups[k].sort(function(a,b){return (b._new-a._new)||byName(a,b);});
+        return '<h3 class="group-title">'+esc(lang(k))+' ('+g.length+')</h3><div class="list">'+g.map(card).join('')+'</div>';
+      }).join('');
+    } else {
+      var s=list.slice();
+      if(F.sort==='journal')s.sort(function(a,b){return (sjrOf(b)-sjrOf(a))||byName(a,b);});
+      else if(F.sort==='recent')s.sort(function(a,b){return String(b.created||b.first_seen||'').localeCompare(String(a.created||a.first_seen||''))||byName(a,b);});
+      else s.sort(byName);
+      html='<div class="list">'+s.map(card).join('')+'</div>';
+    }
+    document.getElementById('dir').innerHTML=html;
+  }
+  document.addEventListener('click',function(ev){document.querySelectorAll('details.facet[open]').forEach(function(d){if(!d.contains(ev.target)){d.open=false;}});});
 
   function tr(k){return T[L][k];}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -262,33 +389,14 @@ details.edition a{color:#2C654F}
     }
     document.getElementById('new-list').innerHTML=fresh.length?fresh.map(card).join(''):'<p class="empty">'+esc(tr('emptyNew'))+'</p>';
 
-    // Filtros (se reconstruyen al cambiar de idioma, conservando la selección)
-    var fl=document.getElementById('f-lang'), ft=document.getElementById('f-type');
-    var keepL=fl.value, keepT=ft.value;
-    fl.innerHTML='<option value="">'+esc(tr('allLangs'))+'</option>';
-    ft.innerHTML='<option value="">'+esc(tr('allTypes'))+'</option>';
-    Object.keys(langs).sort(function(a,b){return lang(a).localeCompare(lang(b),L);}).forEach(function(c){fl.insertAdjacentHTML('beforeend','<option value="'+esc(c)+'">'+esc(lang(c))+'</option>');});
-    var types={}; entries.forEach(function(e){types[e.type]=1;});
-    Object.keys(types).forEach(function(t){ft.insertAdjacentHTML('beforeend','<option value="'+esc(t)+'">'+esc(tr('types')[t]||t)+'</option>');});
-    fl.value=keepL; ft.value=keepT;
-    fl.setAttribute('aria-label',tr('allLangs')); ft.setAttribute('aria-label',tr('allTypes')); document.getElementById('f-topic').setAttribute('aria-label',tr('allTopics'));
-    ['q','f-topic','f-lang','f-type'].forEach(function(id){document.getElementById(id).oninput=drawDir;});
-    function drawDir(){
-      var q=document.getElementById('q').value.toLowerCase().trim(), tp=document.getElementById('f-topic').value, lg=fl.value, ty=ft.value;
-      var list=entries.filter(function(e){
-        if(tp&&(e.topics||[]).indexOf(tp)<0)return false;
-        if(lg&&e.language!==lg)return false;
-        if(ty&&e.type!==ty)return false;
-        if(q&&(e.name+' '+(e.name_en||'')+' '+e.description+' '+(e.description_en||'')+' '+e.url+' '+region(e.country)+' '+lang(e.language)).toLowerCase().indexOf(q)<0)return false;
-        return true;
-      });
-      var groups={}; list.forEach(function(e){(groups[e.language]=groups[e.language]||[]).push(e);});
-      var keys=Object.keys(groups).sort(function(a,b){return groups[b].length-groups[a].length;});
-      document.getElementById('dir').innerHTML=keys.length?keys.map(function(k){
-        var g=groups[k].sort(function(a,b){return (b._new-a._new)||nm(a).localeCompare(nm(b),L);});
-        return '<h3 class="group-title">'+esc(lang(k))+' ('+g.length+')</h3><div class="list">'+g.map(card).join('')+'</div>';
-      }).join(''):'<p class="empty">'+esc(tr('noResults'))+'</p>';
-    }
+    // Buscador: filtros combinables. Dentro de un mismo filtro se suman opciones (o);
+    // entre filtros distintos se exigen todos (y). El estado se conserva al cambiar de idioma.
+    ENTRIES=entries;
+    var sortSel=document.getElementById('sort');
+    sortSel.innerHTML=[['lang','sortLang'],['journal','sortJournal'],['recent','sortRecent'],['az','sortAz']].map(function(o){return '<option value="'+o[0]+'">'+esc(tr(o[1]))+'</option>';}).join('');
+    sortSel.value=F.sort; sortSel.setAttribute('aria-label',tr('sortLang'));
+    sortSel.onchange=function(){F.sort=sortSel.value;drawDir();};
+    var qi=document.getElementById('q'); qi.value=F.q; qi.oninput=function(){F.q=qi.value;drawDir();};
     drawDir();
 
     // Archivo
@@ -302,10 +410,12 @@ details.edition a{color:#2C654F}
   function card(e){
     var cls='item'+(e._new?' is-new':'');
     var badge=e._new?'<span class="badge">'+tr('badge')+'</span>':'';
-    var d=ds(e);
+    var d=ds(e), r=e.revista;
+    var jt=r&&r.journal?'<span class="tag journal">'+esc(tr('journal'))+': '+esc(r.journal)+(r.quartile?' · <b>'+esc(r.quartile)+'</b>':'')+(typeof r.sjr==='number'?' · SJR '+r.sjr.toFixed(2)+(r.sjr_year?' ('+r.sjr_year+')':''):'')+'</span>':'';
+    var ct=getCats(e).map(function(c){return '<span class="tag cat-tag">'+esc(tr('cats')[c]||c)+'</span>';}).join('');
     return '<article class="'+cls+'"><h3><a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(nm(e))+'</a></h3>'+
       (d?'<p>'+esc(d)+'</p>':'')+
-      '<div class="tags">'+badge+'<span class="tag">'+esc(tr('types')[e.type]||e.type)+'</span><span class="tag">'+esc(lang(e.language))+'</span><span class="tag">'+esc(region(e.country))+'</span>'+
+      '<div class="tags">'+badge+jt+ct+'<span class="tag">'+esc(tr('types')[e.type]||e.type)+'</span><span class="tag">'+esc(lang(e.language))+'</span><span class="tag">'+esc(region(e.country))+'</span>'+
       (e.topics||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+
       (e.created?'<span class="tag">'+tr('created')+' '+esc(e.created)+'</span>':'')+
       (e._new?'<span class="tag">'+tr('seen')+' '+esc(e.first_seen)+'</span>':'')+'</div></article>';

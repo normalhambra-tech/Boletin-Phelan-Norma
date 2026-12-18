@@ -126,6 +126,20 @@ details.facet label small{margin-left:auto;color:#5a636e}
 .tag.cat-tag{background:#eef3e0;color:#2C654F}
 .tag.journal{background:#171717;color:#fff}
 .tag.journal b{color:#8BCDDE}
+/* Destacados de la edición */
+.highlights{margin:16px 0 0}
+.hl-h{font-weight:700;color:var(--title);margin:0 0 10px;font-size:1.02rem}
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.hl{display:flex;flex-direction:column;text-decoration:none;background:#fff;border:1px solid #d9d3c2;border-radius:12px;overflow:hidden;color:#171717;transition:transform .12s,box-shadow .12s}
+.hl:hover,.hl:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.hl-top{display:flex;align-items:center;gap:8px;background:#2C654F;color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:8px 12px}
+.hl-top b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#D0DE8F;color:#171717;font-size:.8rem}
+.hl-body{display:flex;flex-direction:column;gap:6px;padding:12px;flex:1}
+.hl-body strong{color:#2C654F;font-size:.98rem;line-height:1.3}
+.hl-body small{color:#5a636e;font-size:.85rem;line-height:1.45}
+.hl-meta{color:#5a636e;font-size:.78rem}
+.hl-go{margin-top:auto;align-self:flex-start;background:#171717;color:#fff;border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:700}
+.hl:hover .hl-go{background:#2C654F}
 .disclaimer{margin:22px 0 0;background:#fff;border:2px solid #2C654F;border-left-width:8px;border-radius:12px;padding:14px 18px;color:#171717}
 .disclaimer p{margin:6px 0;font-size:.93rem;line-height:1.55}
 .disc-h{font-weight:700;color:#2C654F!important;font-size:1rem!important;margin-top:0!important}
@@ -186,6 +200,10 @@ details.facet label small{margin-left:auto;color:#5a636e}
   <section id="edicion">
     <h2 id="ed-title" data-i18n="edCurrent">Edición actual</h2>
     <div class="intro" id="ed-intro" hidden></div>
+    <div class="highlights" id="ed-high" hidden>
+      <p class="hl-h" data-i18n="hlH">Lo más destacado de esta edición: ábrelo con un clic</p>
+      <div class="hl-grid" id="ed-high-grid"></div>
+    </div>
   </section>
 
   <section id="novedades">
@@ -221,6 +239,7 @@ details.facet label small{margin-left:auto;color:#5a636e}
       legNew:'Nuevo en esta edición',legOld:'Ya conocido',edCurrent:'Edición actual',newsH:'Novedades',
       newsSub:'Lo publicado en los últimos cuatro meses. El directorio se revisa cada cuatro meses.',
       cta:'Buscar enlaces por temática, idioma o país',
+      hlH:'Lo más destacado de esta edición: ábrelo con un clic',open:'Abrir',
       discH:'Aviso importante: descargo de responsabilidad',
       discP1:'Esta web es un directorio que recopila enlaces a webs, redes sociales y publicaciones sobre el síndrome de Phelan-McDermid que ya existen en todo el mundo. Solo los compartimos como herramienta de trabajo y de divulgación.',
       discP2:'PMS GO no revisa ni valida científicamente estos contenidos. Que un enlace aparezca aquí no significa que lo respaldemos ni que compartamos lo que dice. No nos hacemos responsables del contenido, la exactitud ni la actualización de las páginas enlazadas, que son responsabilidad de sus autores.',
@@ -245,6 +264,7 @@ details.facet label small{margin-left:auto;color:#5a636e}
       legNew:'New in this edition',legOld:'Already listed',edCurrent:'Current edition',newsH:"What's new",
       newsSub:'What was published in the last four months. The directory is reviewed every four months.',
       cta:'Search links by topic, language or country',
+      hlH:'Highlights of this edition: open them with one click',open:'Open',
       discH:'Important notice: disclaimer',
       discP1:'This website is a directory that gathers links to websites, social media and publications about Phelan-McDermid syndrome that already exist around the world. We share them solely as a working and awareness tool.',
       discP2:'PMS GO does not review or scientifically validate this content. A link appearing here does not mean that we endorse it or agree with what it says. We accept no responsibility for the content, accuracy or currency of the linked pages, which remain the responsibility of their authors.',
@@ -424,6 +444,20 @@ details.facet label small{margin-left:auto;color:#5a636e}
     if(cur){
       document.getElementById('ed-title').textContent=tr('edition')+' nº '+cur.numero+' — '+fmt(cur.fecha);
       if(rs(cur)){intro.hidden=false;intro.innerHTML=esc(rs(cur)).replace(/\n/g,'<br>');}
+      // Destacados de la edición: tarjetas con enlace directo
+      var byU={}; entries.forEach(function(e){byU[e.url]=e;});
+      var hl=(cur.destacados||[]).map(function(u){return byU[u];}).filter(Boolean);
+      var hb=document.getElementById('ed-high');
+      hb.hidden=!hl.length;
+      document.getElementById('ed-high-grid').innerHTML=hl.map(function(e,i){
+        var cs=getCats(e).filter(function(x){return x!=='podcast-video';});
+        var c=cs.indexOf('articulo-revista')>=0?'articulo-revista':cs[0];
+        return '<a class="hl" href="'+esc(e.url)+'" target="_blank" rel="noopener">'+
+          '<span class="hl-top"><b>'+(i+1)+'</b>'+esc(c?(tr('cats')[c]||c):'')+'</span>'+
+          '<span class="hl-body"><strong>'+esc(nm(e))+'</strong><small>'+esc(ds(e)||'')+'</small>'+
+          '<span class="hl-meta">'+esc(lang(e.language))+' · '+esc(region(e.country))+'</span>'+
+          '<span class="hl-go">'+esc(tr('open'))+' ↗</span></span></a>';
+      }).join('');
     }
     document.getElementById('new-list').innerHTML=fresh.length?fresh.map(card).join(''):'<p class="empty">'+esc(tr('emptyNew'))+'</p>';
 

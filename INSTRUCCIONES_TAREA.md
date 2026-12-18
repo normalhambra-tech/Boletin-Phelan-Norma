@@ -51,6 +51,7 @@ En cada revisión añade una edición a `data/ediciones.json` → `ediciones`:
 ```json
 {"numero": <anterior + 1>, "fecha": "AAAA-MM-DD", "resumen": "3-5 frases en español con lo más destacado del periodo", "resumen_en": "el mismo resumen en inglés", "nuevas": ["urls de lo publicado en los últimos 4 meses"]}
 ```
+Añade también `"destacados"`: la lista ordenada de URLs, entre 4 y 8, de los enlaces que el `resumen` cita como lo más destacado. Usa la fuente original cuando exista: la nota de prensa, el artículo científico o el registro del ensayo. Si un medio de divulgación lo cuenta de forma más fácil de entender, puedes añadirlo también. La web los muestra como tarjetas con enlace directo justo debajo del resumen, así que cada cosa que destaque el resumen debe tener aquí su enlace, y nada que el resumen no mencione.
 `nuevas` decide qué se marca como «NUEVO» en la web. Incluye solo las entradas cuyo contenido se publicó o se creó en los **últimos cuatro meses**, según su campo `created` o, si no lo tiene, la fecha de la propia página. Lo que se haya encontrado ahora pero sea antiguo se añade al directorio sin marcarlo como nuevo, para no exagerar las novedades.
 Si ya existe una edición con la fecha de hoy, actualízala en vez de duplicarla.
 

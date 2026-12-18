@@ -10,6 +10,7 @@ Esta tarea se ejecuta **cada 4 meses** (18 de abril, 18 de agosto y 18 de diciem
    - Inglés, español, portugués, francés, italiano, alemán, neerlandés, lenguas nórdicas, polaco, ruso/ucraniano, turco, hebreo, árabe, japonés, chino y coreano (usa el nombre del síndrome en cada idioma y en su propio alfabeto).
    - Redes: Facebook (páginas y grupos), Instagram, TikTok, YouTube, X, LinkedIn, Reddit, Bluesky/Threads, podcasts, blogs de familias.
    - Prioriza lo publicado **desde la revisión anterior** (búsquedas con el año y los meses del periodo, «nuevo», «lanza», «crea», noticias).
+   **Excluidos (no añadir nunca):** Chromosome 22 Central / 22q Central (c22c.org y sus redes, como @C22Central) y cualquier página centrada en la deleción **22q11** (síndrome de DiGeorge o velocardiofacial). Son condiciones distintas y no queremos que se confundan con 22q13.
 3. Añade solo lo que **no esté ya** en `entradas` (compara la URL normalizada: sin `www.`, sin barra final, sin parámetros de seguimiento). **Nunca inventes una URL**: solo URLs vistas en resultados de búsqueda o abiertas.
 4. Cada entrada nueva lleva exactamente estas claves:
    ```json

@@ -17,14 +17,7 @@
   --new:#2C654F; --new-accent:#8BCDDE; --new-bg:#eef8fb; --new-line:#bfe3ec;
   --chip:#f1eee4;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#121815; --card:#1a2420; --ink:#eef0ec; --muted:#a9b4ad; --line:#2c3a33;
-    --title:#D0DE8F; --brand:#8BCDDE; --brand-soft:#1f2d27; --blue:#8BCDDE; --lgreen:#D0DE8F;
-    --new:#8BCDDE; --new-accent:#8BCDDE; --new-bg:#17272c; --new-line:#2f5560;
-    --chip:#243029;
-  }
-}
+/* Por defecto, tema claro (no se sigue el modo oscuro del sistema). El tema oscuro solo se activa con el botón. */
 :root[data-theme="dark"]{
   --bg:#121815; --card:#1a2420; --ink:#eef0ec; --muted:#a9b4ad; --line:#2c3a33;
   --title:#D0DE8F; --brand:#8BCDDE; --brand-soft:#1f2d27; --blue:#8BCDDE; --lgreen:#D0DE8F;
@@ -42,7 +35,6 @@ header .wrap{padding-top:20px;padding-bottom:26px}
 .tools{float:right;display:flex;gap:8px;align-items:center}
 .logo{display:block;height:54px;width:auto;max-width:100%;margin:0 0 18px}
 :root[data-theme="dark"] .logo{background:#fff;border-radius:8px;padding:6px 10px;height:66px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo{background:#fff;border-radius:8px;padding:6px 10px;height:66px}}
 .kicker{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);margin:0}
 h1{font-size:clamp(1.6rem,4.5vw,2.6rem);line-height:1.15;margin:.3rem 0 .5rem}
 .meta{color:var(--muted);font-size:.95rem;margin:0}
@@ -83,6 +75,24 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
 .langsw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .langsw button{font:inherit;font-size:.85rem;font-weight:600;background:none;border:0;color:var(--muted);padding:4px 10px;cursor:pointer}
 .langsw button[aria-pressed="true"]{background:#2C654F;color:#fff}
+
+/* Resaltes sobre fondo oscuro (verde PMS GO) */
+.stat{background:#2C654F;border-color:#2C654F}
+.stat b,.stat.new b{color:#fff}
+.stat small{color:#D0DE8F}
+.stat.new{background:#171717;border-color:#171717}
+:root[data-theme="dark"] .stat.new{border-color:#8BCDDE}
+.stat.new b{color:#8BCDDE}
+#ed-title{background:#2C654F;color:#fff;border-left:0;border-radius:10px 10px 0 0;padding:10px 16px;margin:0}
+#ed-title + .intro{border-radius:0 0 10px 10px;border:1px solid var(--line);border-top:0}
+
+/* Textos largos y publicaciones: siempre sobre fondo claro, también en tema oscuro */
+.intro,.item,details.edition{--ink:#171717;--muted:#5a636e;--line:#e6e1d3;--chip:#f1eee4;--brand:#2C654F;--title:#2C654F;--new:#2C654F;color:#171717}
+.intro{background:#ffffff}
+.item{background:#ffffff}
+.item.is-new{background:#eef8fb;border-color:#bfe3ec;border-left-color:#8BCDDE}
+details.edition{background:#ffffff}
+details.edition a{color:#2C654F}
 </style>
 </head>
 <body>
@@ -150,7 +160,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   var root=document.documentElement;
   try{var t=localStorage.getItem('tema'); if(t) root.setAttribute('data-theme',t);}catch(e){}
   document.getElementById('themebtn').onclick=function(){
-    var dark=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var dark=root.getAttribute('data-theme')==='dark';
     var n=dark?'light':'dark'; root.setAttribute('data-theme',n);
     try{localStorage.setItem('tema',n);}catch(e){}
   };

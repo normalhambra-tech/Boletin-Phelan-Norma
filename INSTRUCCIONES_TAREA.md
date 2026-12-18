@@ -11,6 +11,7 @@ Esta tarea se ejecuta **cada 4 meses** (18 de abril, 18 de agosto y 18 de diciem
    - Redes: Facebook (páginas y grupos), Instagram, TikTok, YouTube, X, LinkedIn, Reddit, Bluesky/Threads, podcasts, blogs de familias.
    - Prioriza lo publicado **desde la revisión anterior** (búsquedas con el año y los meses del periodo, «nuevo», «lanza», «crea», noticias).
    **Excluidos (no añadir nunca):** Chromosome 22 Central / 22q Central (c22c.org y sus redes, como @C22Central) y cualquier página centrada en la deleción **22q11** (síndrome de DiGeorge o velocardiofacial). Son condiciones distintas y no queremos que se confundan con 22q13.
+   **Cuidado con la sigla «PMS»:** en muchos idiomas también significa síndrome premenstrual (PMS, PMDD, SPM, TPM, ПМС, 월경전증후군, 月経前症候群, 经前期综合征…), y hay otros «PMS» que no tienen nada que ver. Nunca añadas una página solo porque dice «PMS»: tiene que mencionar Phelan-McDermid, 22q13 o SHANK3, en cualquier idioma o alfabeto. Si la descripción que escribes solo dice «PMS», comprueba antes que la página habla del síndrome de Phelan-McDermid.
 3. Añade solo lo que **no esté ya** en `entradas` (compara la URL normalizada: sin `www.`, sin barra final, sin parámetros de seguimiento). **Nunca inventes una URL**: solo URLs vistas en resultados de búsqueda o abiertas.
 4. Cada entrada nueva lleva exactamente estas claves:
    ```json

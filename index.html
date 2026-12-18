@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boletín Phelan-McDermid · PMS GO</title>
-<meta name="description" content="Boletín cuatrimestral de PMS GO con las webs y redes sociales sobre el síndrome de Phelan-McDermid, SHANK3 y 22q13 en todos los idiomas. / Four-monthly PMS GO bulletin of websites and social media about Phelan-McDermid syndrome, SHANK3 and 22q13 in every language.">
+<title>Lo que se mueve en el síndrome de Phelan-McDermid · PMS GO</title>
+<meta name="description" content="Lo que se mueve en el síndrome de Phelan-McDermid: boletín de PMS GO, cada cuatro meses, con las webs y redes sociales sobre el síndrome de Phelan-McDermid, SHANK3 y 22q13 en todos los idiomas. / What’s moving in Phelan-McDermid syndrome: a four-monthly PMS GO bulletin of websites and social media about Phelan-McDermid syndrome, SHANK3 and 22q13 in every language.">
 <link rel="icon" href="assets/pmsgo-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,6 +140,20 @@ details.facet label small{margin-left:auto;color:#5a636e}
 .hl-meta{color:#5a636e;font-size:.78rem}
 .hl-go{margin-top:auto;align-self:flex-start;background:#171717;color:#fff;border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:700}
 .hl:hover .hl-go{background:#2C654F}
+/* Nombre del boletín */
+.h1sub{margin:-.2rem 0 .5rem;color:var(--muted);font-weight:600;font-size:.98rem}
+/* Aviso de responsabilidad: círculo «i» que se despliega al pasar el ratón, al enfocarlo o al tocarlo */
+.cta-row{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.cta-row .cta{margin-top:0}
+.info{position:static;display:inline-block}
+.info-btn{width:38px;height:38px;border-radius:50%;border:2px solid #2C654F;background:#fff;color:#2C654F;font:italic 700 1.25rem Georgia,"Times New Roman",serif;cursor:pointer;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.info-btn:hover,.info.open .info-btn,.info-btn:focus-visible{background:#2C654F;color:#fff}
+.info-pop{display:none;position:absolute;z-index:30;top:calc(100% + 10px);left:0;width:min(600px,100%);background:#fff;color:#171717;border:2px solid #2C654F;border-left-width:8px;border-radius:12px;padding:14px 18px;box-shadow:0 12px 30px rgba(0,0,0,.18);text-align:left}
+.info-pop::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.info:hover .info-pop,.info:focus-within .info-pop,.info.open .info-pop{display:block}
+.info-pop .disc-h,.info-pop .disc-p{display:block}
+.info-pop .disc-p{margin:6px 0 0;font-size:.92rem;line-height:1.55}
+@media (max-width:640px){.info-pop{position:fixed;left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:70vh;overflow:auto}}
 .disclaimer{margin:22px 0 0;background:#fff;border:2px solid #2C654F;border-left-width:8px;border-radius:12px;padding:14px 18px;color:#171717}
 .disclaimer p{margin:6px 0;font-size:.93rem;line-height:1.55}
 .disc-h{font-weight:700;color:#2C654F!important;font-size:1rem!important;margin-top:0!important}
@@ -165,20 +179,26 @@ details.facet label small{margin-left:auto;color:#5a636e}
       <button class="btn" id="themebtn" type="button" data-i18n="theme">Tema</button>
     </div>
     <img class="logo" src="assets/pmsgo-logo.svg" alt="Phelan-McDermid Syndrome Global Organization (PMS GO)">
-    <p class="kicker" data-i18n="kicker">Boletín cuatrimestral · abril, agosto y diciembre</p>
-    <h1 data-i18n="h1">Phelan-McDermid · SHANK3 · 22q13 en la red</h1>
+    <p class="kicker" data-i18n="kicker">Boletín de PMS GO · cada cuatro meses: abril, agosto y diciembre</p>
+    <h1 data-i18n="h1">Lo que se mueve en el síndrome de Phelan-McDermid</h1>
+    <p class="h1sub" data-i18n="h1sub">Phelan-McDermid · SHANK3 · 22q13 en la red, en todos los idiomas</p>
     <p class="meta" id="meta">…</p>
-    <a class="cta" href="#buscar" data-i18n="cta">Buscar enlaces por temática, idioma o país</a>
+    <div class="cta-row">
+      <a class="cta" href="#buscar" data-i18n="cta">Buscar enlaces por temática, idioma o país</a>
+      <span class="info" id="info">
+        <button type="button" class="info-btn" id="info-btn" aria-expanded="false" aria-controls="info-pop" data-i18n-aria="discH" aria-label="Aviso importante: descargo de responsabilidad">i</button>
+        <span class="info-pop" id="info-pop" role="note">
+          <span class="disc-h" data-i18n="discH">Aviso importante: descargo de responsabilidad</span>
+          <span class="disc-p" data-i18n="discP1">Esta web es un directorio que recopila enlaces a webs, redes sociales y publicaciones sobre el síndrome de Phelan-McDermid que ya existen en todo el mundo. Solo los compartimos como herramienta de trabajo y de divulgación.</span>
+          <span class="disc-p" data-i18n="discP2">PMS GO no revisa ni valida científicamente estos contenidos. Que un enlace aparezca aquí no significa que lo respaldemos ni que compartamos lo que dice. No nos hacemos responsables del contenido, la exactitud ni la actualización de las páginas enlazadas, que son responsabilidad de sus autores.</span>
+          <span class="disc-p" data-i18n="discP3">Nada de lo que encuentres aquí sustituye el consejo de un profesional sanitario: consulta siempre con tu equipo médico antes de tomar cualquier decisión. Si ves un error o un contenido inadecuado, avísanos.</span>
+        </span>
+      </span>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
-  <aside class="disclaimer" role="note" aria-labelledby="disc-h">
-    <p class="disc-h" id="disc-h" data-i18n="discH">Aviso importante: descargo de responsabilidad</p>
-    <p data-i18n="discP1">Esta web es un directorio que recopila enlaces a webs, redes sociales y publicaciones sobre el síndrome de Phelan-McDermid que ya existen en todo el mundo. Solo los compartimos como herramienta de trabajo y de divulgación.</p>
-    <p data-i18n="discP2">PMS GO no revisa ni valida científicamente estos contenidos. Que un enlace aparezca aquí no significa que lo respaldemos ni que compartamos lo que dice. No nos hacemos responsables del contenido, la exactitud ni la actualización de las páginas enlazadas, que son responsabilidad de sus autores.</p>
-    <p data-i18n="discP3">Nada de lo que encuentres aquí sustituye el consejo de un profesional sanitario: consulta siempre con tu equipo médico antes de tomar cualquier decisión. Si ves un error o un contenido inadecuado, avísanos.</p>
-  </aside>
   <div class="stats" id="stats"></div>
 
   <section id="buscar">
@@ -236,7 +256,7 @@ details.facet label small{margin-left:auto;color:#5a636e}
   };
 
   var T={
-    es:{theme:'Tema',kicker:'Boletín cuatrimestral · abril, agosto y diciembre',h1:'Phelan-McDermid · SHANK3 · 22q13 en la red',
+    es:{theme:'Tema',kicker:'Boletín de PMS GO · cada cuatro meses: abril, agosto y diciembre',h1:'Lo que se mueve en el síndrome de Phelan-McDermid',h1sub:'Phelan-McDermid · SHANK3 · 22q13 en la red, en todos los idiomas',
       legNew:'Nuevo en esta edición',legOld:'Ya conocido',edCurrent:'Edición actual',newsH:'Novedades',
       newsSub:'Lo publicado en los últimos cuatro meses. El directorio se revisa cada cuatro meses.',
       cta:'Buscar enlaces por temática, idioma o país',
@@ -262,7 +282,7 @@ details.facet label small{margin-left:auto;color:#5a636e}
       results:'resultados',clear:'Quitar todos los filtros',journal:'Revista',
       rankNote:'Publicaciones ordenadas por la importancia científica de la revista según el SJR (SCImago Journal Rank), un indicador público. Q1 es el 25 % de revistas más influyentes de su área.',
       cats:{'investigacion':'Investigación y estudios','articulo-revista':'Artículos científicos','ensayo-clinico':'Ensayos clínicos','terapias':'Terapias y fármacos','noticia':'Artículos divulgativos y noticias','boletin':'Boletines informativos','entrevista-familias':'Entrevistas y testimonios de familias','entrevista-medicos':'Entrevistas a médicos','entrevista-investigadores':'Entrevistas a investigadores','guia-practica':'Guías de manejo','ficha-informativa':'Información general sobre el síndrome','asociacion':'Asociaciones y fundaciones','comunidad':'Comunidades y grupos en redes','recaudacion':'Donaciones y recaudación','eventos':'Eventos y jornadas','clinica':'Centros clínicos y consultas','podcast-video':'Pódcast y vídeos'}},
-    en:{theme:'Theme',kicker:'Four-monthly bulletin · April, August and December',h1:'Phelan-McDermid · SHANK3 · 22q13 on the web',
+    en:{theme:'Theme',kicker:'PMS GO bulletin · every four months: April, August and December',h1:'What’s moving in Phelan-McDermid syndrome',h1sub:'Phelan-McDermid · SHANK3 · 22q13 on the web, in every language',
       legNew:'New in this edition',legOld:'Already listed',edCurrent:'Current edition',newsH:"What's new",
       newsSub:'What was published in the last four months. The directory is reviewed every four months.',
       cta:'Search links by topic, language or country',
@@ -389,6 +409,14 @@ details.facet label small{margin-left:auto;color:#5a636e}
     }
     document.getElementById('dir').innerHTML=html;
   }
+  // Aviso «i»: se abre al pasar el ratón (CSS) y también al tocarlo o pulsarlo; se cierra al tocar fuera o con Escape
+  (function(){
+    var box=document.getElementById('info'), btn=document.getElementById('info-btn');
+    function set(o){box.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');}
+    btn.addEventListener('click',function(ev){ev.stopPropagation();set(!box.classList.contains('open'));});
+    document.addEventListener('click',function(ev){if(!box.contains(ev.target))set(false);});
+    document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){set(false);btn.blur();}});
+  })();
   document.addEventListener('click',function(ev){document.querySelectorAll('details.facet[open]').forEach(function(d){if(!d.contains(ev.target)){d.open=false;}});});
 
   function tr(k){return T[L][k];}
@@ -406,8 +434,9 @@ details.facet label small{margin-left:auto;color:#5a636e}
     root.lang=L;
     document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=tr(el.getAttribute('data-i18n'));});
     document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=tr(el.getAttribute('data-i18n-ph'));el.setAttribute('aria-label',tr(el.getAttribute('data-i18n-ph')));});
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){el.setAttribute('aria-label',tr(el.getAttribute('data-i18n-aria')));});
     document.querySelectorAll('.langsw button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===L?'true':'false');});
-    document.title=(L==='es'?'Boletín Phelan-McDermid':'Phelan-McDermid Bulletin')+' · PMS GO';
+    document.title=(L==='es'?'Lo que se mueve en el síndrome de Phelan-McDermid':'What’s moving in Phelan-McDermid syndrome')+' · PMS GO';
     langName=dn('language'); regName=dn('region');
   }
   document.querySelectorAll('.langsw button').forEach(function(b){

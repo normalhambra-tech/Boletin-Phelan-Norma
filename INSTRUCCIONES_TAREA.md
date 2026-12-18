@@ -29,6 +29,20 @@ Esta tarea se ejecuta **cada 4 meses** (18 de abril, 18 de agosto y 18 de diciem
    No pongas `"inicial": true` en las entradas nuevas: esa marca es solo para el listado de partida y hace que no salgan resaltadas.
 7. Pon en `actualizado` la fecha y hora de hoy (`AAAA-MM-DDTHH:MM`), aunque no haya novedades. Guarda el JSON en UTF-8 y comprueba que sigue siendo válido.
 
+## 1 bis. Comprobar que los enlaces siguen funcionando (en cada revisión)
+
+Para mantener la calidad de lo publicado, cada mes de revisión se comprueban todos los enlaces ya publicados, no solo los nuevos. Lo hace una tarea programada aparte, `boletin-phelan-enlaces`, en **bloques de 50 enlaces**. Se ejecuta los días 3, 7, 11, 15, 19, 23, 27 y 30 de abril, agosto y diciembre; el día 30 termina todos los que queden. La revisión del día 18 no comprueba enlaces: solo busca novedades.
+
+1. En la carpeta del proyecto, ejecuta `python -I tools/comprobar_enlaces.py --bloque 50`. El script lleva la cuenta de los enlaces ya revisados ese mes en `data/partes/enlaces-estado.json`. Muestra un resumen y guarda el detalle en `data/partes/enlaces.json`. La carpeta `data/partes` no se publica.
+2. Para cada enlace **roto** (404/410, o el dominio ya no existe):
+   - Busca con WebSearch si la misma página, cuenta o publicación tiene una dirección nueva (cambio de dominio, nueva URL del artículo, DOI, copia en PubMed Central…).
+   - Si la encuentras y es claramente la misma, cambia `url` por la nueva y deja el resto de la entrada igual, incluida `first_seen`. Cambia también la URL en `nuevas` de `data/ediciones.json` si aparece allí.
+   - Si no la encuentras, **elimina la entrada** de `sitios.json` y quita su URL de `nuevas` en todas las ediciones.
+3. Para cada enlace en **revisar** (403, 429, errores 5xx, tiempo agotado, certificado): muchas webs bloquean a los robots. Compruébalo con WebFetch o con una búsqueda. Solo se trata como roto si confirmas que la página ya no existe. Si solo es un bloqueo, se deja como está.
+4. Los enlaces **no_verificables** son redes sociales que bloquean las comprobaciones automáticas. No se tocan, salvo que una búsqueda confirme que la cuenta o la publicación se ha borrado.
+5. Nunca inventes una URL de sustitución: solo direcciones vistas en resultados de búsqueda o abiertas.
+6. En el resumen final indica cuántos enlaces se han comprobado, cuáles se han sustituido (antiguo → nuevo) y cuáles se han eliminado.
+
 ## 2. Edición (una por revisión)
 
 En cada revisión añade una edición a `data/ediciones.json` → `ediciones`:

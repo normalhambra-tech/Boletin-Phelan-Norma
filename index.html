@@ -108,7 +108,9 @@ details.edition a{color:#2C654F}
 .cat:disabled{opacity:.45;cursor:default}
 .facets{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 details.facet{position:relative}
-details.facet summary{list-style:none;cursor:pointer;font-size:.9rem;font-weight:600;border:1px solid #d9d3c2;border-radius:999px;padding:6px 14px;background:#fff;color:#171717}
+details.facet summary{list-style:none;cursor:pointer;font-size:1rem;font-weight:700;border:1px solid #2C654F;border-radius:999px;padding:9px 18px;background:#fff;color:#2C654F}
+details.facet.on summary{background:#2C654F!important;color:#fff}
+details.facet.on summary::after{color:#D0DE8F}
 details.facet summary::-webkit-details-marker{display:none}
 details.facet summary::after{content:" ▾";color:#5a636e}
 details.facet.on summary{border-color:#2C654F;background:#eef3e0}
@@ -163,9 +165,7 @@ details.facet label small{margin-left:auto;color:#5a636e}
         <input id="q" type="search" data-i18n-ph="search" placeholder="Buscar por nombre, país, descripción…" aria-label="Buscar">
         <select id="sort" aria-label="Ordenar"></select>
       </div>
-      <p class="flabel" data-i18n="fCat">Temática</p>
-      <div class="cats" id="f-cat"></div>
-      <p class="flabel" data-i18n="fMore">Idioma, país y formato</p>
+      <p class="flabel" data-i18n="fMore">Filtrar por</p>
       <div class="facets" id="facets"></div>
       <div class="active" id="active"></div>
     </div>
@@ -221,11 +221,12 @@ details.facet label small{margin-left:auto;color:#5a636e}
       noResults:'No hay resultados con esos filtros.',firstEd:'Esta es la primera edición.',news:'novedades',
       badge:'NUEVO',created:'creado',seen:'visto',intl:'Internacional',loadErr:'No se han podido cargar los datos.',
       types:{web:'Web',facebook:'Facebook',instagram:'Instagram',x:'X / Twitter',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',reddit:'Reddit',blog:'Blog',podcast:'Podcast',registro:'Registro de pacientes',investigacion:'Investigación',otro:'Otra red'},
-      fCat:'Temática',fMore:'Idioma, país y formato',fLang:'Idioma',fCountry:'País',fType:'Formato',fTopic:'Gen / alteración',
+      fCat:'Temática',fSrc:'Procedencia',fMore:'Filtrar por',fLang:'Idioma',fCountry:'País',fTopic:'Gen / alteración',
+      srcs:{web:'Páginas web',redes:'Redes sociales',revista:'Revistas científicas',video:'Pódcast y vídeo',blog:'Blogs',registro:'Registros de ensayos clínicos'},
       sortLang:'Agrupar por idioma',sortJournal:'Importancia de la revista',sortRecent:'Más recientes primero',sortAz:'Orden alfabético',
       results:'resultados',clear:'Quitar todos los filtros',journal:'Revista',
       rankNote:'Publicaciones ordenadas por la importancia científica de la revista según el SJR (SCImago Journal Rank), un indicador público. Q1 es el 25 % de revistas más influyentes de su área.',
-      cats:{'investigacion':'Investigación','articulo-revista':'Publicaciones en revistas médicas','ensayo-clinico':'Ensayos clínicos','terapias':'Terapias y fármacos','noticia':'Noticias y prensa','boletin':'Boletines informativos','entrevista-familias':'Entrevistas y testimonios de familias','entrevista-medicos':'Entrevistas a médicos','entrevista-investigadores':'Entrevistas a investigadores','guia-practica':'Guías prácticas y de manejo','ficha-informativa':'Información general','asociacion':'Asociaciones y fundaciones','comunidad':'Comunidades y grupos en redes','recaudacion':'Donaciones y recaudación','eventos':'Eventos y jornadas','clinica':'Centros clínicos y consultas','podcast-video':'Pódcast y vídeos'}},
+      cats:{'investigacion':'Investigación y estudios','articulo-revista':'Artículos científicos','ensayo-clinico':'Ensayos clínicos','terapias':'Terapias y fármacos','noticia':'Artículos divulgativos y noticias','boletin':'Boletines informativos','entrevista-familias':'Entrevistas y testimonios de familias','entrevista-medicos':'Entrevistas a médicos','entrevista-investigadores':'Entrevistas a investigadores','guia-practica':'Guías de manejo','ficha-informativa':'Información general sobre el síndrome','asociacion':'Asociaciones y fundaciones','comunidad':'Comunidades y grupos en redes','recaudacion':'Donaciones y recaudación','eventos':'Eventos y jornadas','clinica':'Centros clínicos y consultas','podcast-video':'Pódcast y vídeos'}},
     en:{theme:'Theme',kicker:'Four-monthly bulletin · April, August and December',h1:'Phelan-McDermid · SHANK3 · 22q13 on the web',
       legNew:'New in this edition',legOld:'Already listed',edCurrent:'Current edition',newsH:"What's new",
       newsSub:'What was published in the last four months. The directory is reviewed every four months.',
@@ -240,11 +241,12 @@ details.facet label small{margin-left:auto;color:#5a636e}
       noResults:'No results match those filters.',firstEd:'This is the first edition.',news:'new items',
       badge:'NEW',created:'created',seen:'seen',intl:'International',loadErr:'The data could not be loaded.',
       types:{web:'Website',facebook:'Facebook',instagram:'Instagram',x:'X / Twitter',youtube:'YouTube',tiktok:'TikTok',linkedin:'LinkedIn',reddit:'Reddit',blog:'Blog',podcast:'Podcast',registro:'Patient registry',investigacion:'Research',otro:'Other'},
-      fCat:'Topic',fMore:'Language, country and format',fLang:'Language',fCountry:'Country',fType:'Format',fTopic:'Gene / variant',
+      fCat:'Topic',fSrc:'Source',fMore:'Filter by',fLang:'Language',fCountry:'Country',fTopic:'Gene / variant',
+      srcs:{web:'Websites',redes:'Social media',revista:'Scientific journals',video:'Podcasts and video',blog:'Blogs',registro:'Clinical trial registries'},
       sortLang:'Group by language',sortJournal:'Journal importance',sortRecent:'Most recent first',sortAz:'Alphabetical',
       results:'results',clear:'Clear all filters',journal:'Journal',
       rankNote:'Publications sorted by the scientific importance of the journal according to SJR (SCImago Journal Rank), a public indicator. Q1 is the top 25% most influential journals in their field.',
-      cats:{'investigacion':'Research','articulo-revista':'Medical journal publications','ensayo-clinico':'Clinical trials','terapias':'Therapies and drugs','noticia':'News and press','boletin':'Newsletters','entrevista-familias':'Family interviews and stories','entrevista-medicos':'Doctor interviews','entrevista-investigadores':'Researcher interviews','guia-practica':'Practical and care guides','ficha-informativa':'General information','asociacion':'Associations and foundations','comunidad':'Online communities and groups','recaudacion':'Donations and fundraising','eventos':'Events and awareness days','clinica':'Clinics and specialist centres','podcast-video':'Podcasts and videos'}}
+      cats:{'investigacion':'Research and studies','articulo-revista':'Scientific articles','ensayo-clinico':'Clinical trials','terapias':'Therapies and drugs','noticia':'Popular-science articles and news','boletin':'Newsletters','entrevista-familias':'Family interviews and stories','entrevista-medicos':'Doctor interviews','entrevista-investigadores':'Researcher interviews','guia-practica':'Care and management guides','ficha-informativa':'General information about the syndrome','asociacion':'Associations and foundations','comunidad':'Online communities and groups','recaudacion':'Donations and fundraising','eventos':'Events and awareness days','clinica':'Clinics and specialist centres','podcast-video':'Podcasts and videos'}}
   };
 
   var L=(function(){
@@ -253,19 +255,32 @@ details.facet label small{margin-left:auto;color:#5a636e}
     return /^es\b/i.test(navigator.language||'')?'es':'en';
   })();
   var DATA=null, EDS=null, ENTRIES=[];
-  var CAT_ORDER=['investigacion','articulo-revista','ensayo-clinico','terapias','guia-practica','boletin','entrevista-familias','entrevista-medicos','entrevista-investigadores','noticia','ficha-informativa','asociacion','comunidad','clinica','eventos','recaudacion','podcast-video'];
-  var F={q:'',sort:'lang',all:false,cat:new Set(),lang:new Set(),country:new Set(),type:new Set(),topic:new Set()};
+  // Temática: qué trata el enlace. Procedencia: de dónde viene (web, redes, revista…).
+  var CAT_ORDER=['articulo-revista','noticia','guia-practica','ficha-informativa','investigacion','ensayo-clinico','terapias','entrevista-familias','entrevista-medicos','entrevista-investigadores','boletin','asociacion','comunidad','clinica','eventos','recaudacion'];
+  var SRC_ORDER=['web','redes','revista','video','blog','registro'];
+  var SOCIAL={facebook:1,instagram:1,x:1,tiktok:1,linkedin:1,reddit:1};
+  var F={q:'',sort:'lang',all:false,cat:new Set(),src:new Set(),lang:new Set(),country:new Set(),topic:new Set()};
   var OPEN={};
+  function getCats(e){return e.categorias||[];}
+  function sourceOf(e){
+    var c=getCats(e), s=[];
+    if(e.revista||c.indexOf('articulo-revista')>=0)s.push('revista');
+    if(SOCIAL[e.type])s.push('redes');
+    if(e.type==='youtube'||e.type==='podcast'||c.indexOf('podcast-video')>=0)s.push('video');
+    if(e.type==='blog')s.push('blog');
+    if(/clinicaltrials\.gov|ctv\.veeva\.com/.test(e.url))s.push('registro');
+    if(!s.length)s.push('web');
+    return s;
+  }
   var FACETS=[
+    {k:'cat',label:'fCat',order:CAT_ORDER,get:function(e){return getCats(e).filter(function(c){return c!=='podcast-video';});},name:function(v){return tr('cats')[v]||v;}},
+    {k:'src',label:'fSrc',order:SRC_ORDER,get:sourceOf,name:function(v){return tr('srcs')[v]||v;}},
     {k:'lang',label:'fLang',get:function(e){return [e.language];},name:function(v){return lang(v);}},
     {k:'country',label:'fCountry',get:function(e){return [e.country||'INT'];},name:function(v){return region(v);}},
-    {k:'type',label:'fType',get:function(e){return [e.type];},name:function(v){return tr('types')[v]||v;}},
     {k:'topic',label:'fTopic',get:function(e){return e.topics||[];},name:function(v){return v;}}
   ];
-  function getCats(e){return e.categorias||[];}
   function textOf(e){return (e.name+' '+(e.name_en||'')+' '+e.description+' '+(e.description_en||'')+' '+e.url+' '+region(e.country)+' '+lang(e.language)+' '+(e.revista&&e.revista.journal||'')+' '+getCats(e).map(function(c){return tr('cats')[c]||c;}).join(' ')).toLowerCase();}
   function matches(e,except){
-    if(except!=='cat'&&F.cat.size&&!getCats(e).some(function(c){return F.cat.has(c);}))return false;
     for(var i=0;i<FACETS.length;i++){var f=FACETS[i]; if(f.k!==except&&F[f.k].size&&!f.get(e).some(function(v){return F[f.k].has(v);}))return false;}
     var q=F.q.toLowerCase().trim(); if(q&&textOf(e).indexOf(q)<0)return false;
     return true;
@@ -273,25 +288,18 @@ details.facet label small{margin-left:auto;color:#5a636e}
   function toggle(k,v){
     if(F[k].has(v))F[k].delete(v); else {
       F[k].add(v);
-      if(k==='cat'&&v==='articulo-revista'&&F.sort==='lang'){F.sort='journal';document.getElementById('sort').value='journal';}
+      if(((k==='cat'&&v==='articulo-revista')||(k==='src'&&v==='revista'))&&F.sort==='lang'){F.sort='journal';document.getElementById('sort').value='journal';}
     }
     drawDir();
   }
   function sjrOf(e){return e.revista&&typeof e.revista.sjr==='number'?e.revista.sjr:(e.revista&&e.revista.journal?-1:-2);}
   function drawDir(){
     var entries=ENTRIES;
-    // Temáticas (botones)
-    document.getElementById('f-cat').innerHTML=CAT_ORDER.map(function(c){
-      var n=entries.filter(function(e){return matches(e,'cat')&&getCats(e).indexOf(c)>=0;}).length;
-      var on=F.cat.has(c);
-      return '<button type="button" class="cat" data-cat="'+c+'" aria-pressed="'+on+'"'+(!n&&!on?' disabled':'')+'>'+esc(tr('cats')[c])+'<small>'+n+'</small></button>';
-    }).join('');
-    document.querySelectorAll('#f-cat .cat').forEach(function(b){b.onclick=function(){toggle('cat',b.getAttribute('data-cat'));};});
-    // Idioma, país, formato, gen (desplegables con casillas)
+    // Desplegables con casillas: temática, procedencia, idioma, país y gen
     document.getElementById('facets').innerHTML=FACETS.map(function(f){
       var counts={}; entries.forEach(function(e){if(matches(e,f.k))f.get(e).forEach(function(v){counts[v]=(counts[v]||0)+1;});});
       F[f.k].forEach(function(v){if(!(v in counts))counts[v]=0;});
-      var vals=Object.keys(counts).sort(function(a,b){return String(f.name(a)).localeCompare(String(f.name(b)),L);});
+      var vals=f.order?f.order.filter(function(v){return v in counts;}):Object.keys(counts).sort(function(a,b){return String(f.name(a)).localeCompare(String(f.name(b)),L);});
       var sel=F[f.k].size;
       return '<details class="facet'+(sel?' on':'')+'" data-k="'+f.k+'"'+(OPEN[f.k]?' open':'')+'><summary>'+esc(tr(f.label))+(sel?' ('+sel+')':'')+'</summary><div class="opts">'+
         vals.map(function(v){return '<label><input type="checkbox" value="'+esc(v)+'"'+(F[f.k].has(v)?' checked':'')+'> '+esc(f.name(v))+'<small>'+counts[v]+'</small></label>';}).join('')+'</div></details>';
@@ -304,13 +312,12 @@ details.facet label small{margin-left:auto;color:#5a636e}
     // Resultados
     var list=entries.filter(function(e){return matches(e,null);});
     var act=[];
-    F.cat.forEach(function(v){act.push(['cat',v,tr('cats')[v]||v]);});
     FACETS.forEach(function(f){F[f.k].forEach(function(v){act.push([f.k,v,f.name(v)]);});});
     var a=document.getElementById('active');
     a.innerHTML=(act.length||F.q.trim()||F.all?'<span class="count">'+list.length+' '+esc(tr('results'))+'</span>':'')+act.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'">'+esc(x[2])+'</button>';}).join('')+
       (act.length||F.q?'<button type="button" class="clear" id="clearall">'+esc(tr('clear'))+'</button>':'');
     a.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){var x=act[+b.getAttribute('data-i')];toggle(x[0],x[1]);};});
-    var ca=document.getElementById('clearall'); if(ca)ca.onclick=function(){['cat','lang','country','type','topic'].forEach(function(k){F[k].clear();});F.q='';F.all=false;document.getElementById('q').value='';drawDir();};
+    var ca=document.getElementById('clearall'); if(ca)ca.onclick=function(){['cat','src','lang','country','topic'].forEach(function(k){F[k].clear();});F.q='';F.all=false;document.getElementById('q').value='';drawDir();};
     var note=document.getElementById('rank-note'); note.hidden=F.sort!=='journal'; note.textContent=tr('rankNote');
     var byName=function(a,b){return nm(a).localeCompare(nm(b),L);};
     var html;

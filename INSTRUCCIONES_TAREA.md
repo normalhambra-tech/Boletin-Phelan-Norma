@@ -32,8 +32,9 @@ Esta tarea se ejecuta **cada 4 meses** (18 de abril, 18 de agosto y 18 de diciem
 
 En cada revisión añade una edición a `data/ediciones.json` → `ediciones`:
 ```json
-{"numero": <anterior + 1>, "fecha": "AAAA-MM-DD", "resumen": "3-5 frases en español con lo más destacado del periodo", "resumen_en": "el mismo resumen en inglés", "nuevas": ["urls con first_seen posterior a la edición anterior"]}
+{"numero": <anterior + 1>, "fecha": "AAAA-MM-DD", "resumen": "3-5 frases en español con lo más destacado del periodo", "resumen_en": "el mismo resumen en inglés", "nuevas": ["urls de lo publicado en los últimos 4 meses"]}
 ```
+`nuevas` decide qué se marca como «NUEVO» en la web. Incluye solo las entradas cuyo contenido se publicó o se creó en los **últimos cuatro meses**, según su campo `created` o, si no lo tiene, la fecha de la propia página. Lo que se haya encontrado ahora pero sea antiguo se añade al directorio sin marcarlo como nuevo, para no exagerar las novedades.
 Si ya existe una edición con la fecha de hoy, actualízala en vez de duplicarla.
 
 ## 3. Publicar

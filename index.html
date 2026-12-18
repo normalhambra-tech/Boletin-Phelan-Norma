@@ -124,6 +124,12 @@ details.facet label small{margin-left:auto;color:#5a636e}
 .tag.cat-tag{background:#eef3e0;color:#2C654F}
 .tag.journal{background:#171717;color:#fff}
 .tag.journal b{color:#8BCDDE}
+.cta{display:inline-block;margin-top:14px;background:#2C654F;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 20px}
+.cta::before{content:"⌕ ";font-size:1.1em}
+.cta:hover{background:#171717}
+#buscar h2{font-size:1.5rem}
+.hint{background:#fff;border:1px dashed #cfe0d7;border-radius:10px;padding:14px 16px;color:#5a636e}
+.showall{font:inherit;font-weight:700;background:#2C654F;color:#fff;border:0;border-radius:999px;padding:6px 14px;cursor:pointer;margin-left:6px}
 .rank-note{font-size:.85rem;color:var(--muted);margin:-6px 0 12px}
 </style>
 </head>
@@ -142,30 +148,16 @@ details.facet label small{margin-left:auto;color:#5a636e}
     <p class="kicker" data-i18n="kicker">Boletín cuatrimestral · abril, agosto y diciembre</p>
     <h1 data-i18n="h1">Phelan-McDermid · SHANK3 · 22q13 en la red</h1>
     <p class="meta" id="meta">…</p>
-    <div class="legend">
-      <span><i class="sw" style="background:var(--new-bg);border-color:var(--new-accent)"></i> <span data-i18n="legNew">Nuevo en esta edición</span></span>
-      <span><i class="sw" style="background:var(--card)"></i> <span data-i18n="legOld">Ya conocido</span></span>
-    </div>
+    <a class="cta" href="#buscar" data-i18n="cta">Buscar enlaces por temática, idioma o país</a>
   </div>
 </header>
 
 <main class="wrap">
   <div class="stats" id="stats"></div>
 
-  <section id="edicion">
-    <h2 id="ed-title" data-i18n="edCurrent">Edición actual</h2>
-    <div class="intro" id="ed-intro" hidden></div>
-  </section>
-
-  <section id="novedades">
-    <h2 data-i18n="newsH">Novedades</h2>
-    <p class="sub" data-i18n="newsSub">Webs y perfiles encontrados por primera vez desde la edición anterior. Se revisa cada cuatro meses.</p>
-    <div class="list" id="new-list"></div>
-  </section>
-
-  <section id="directorio">
-    <h2 data-i18n="dirH">Directorio completo</h2>
-    <p class="sub" data-i18n="dirSub">Todas las webs y redes sociales encontradas, agrupadas por idioma.</p>
+  <section id="buscar">
+    <h2 data-i18n="dirH">Buscar enlaces</h2>
+    <p class="sub" data-i18n="dirSub">…</p>
     <div class="finder" id="finder">
       <div class="row">
         <input id="q" type="search" data-i18n-ph="search" placeholder="Buscar por nombre, país, descripción…" aria-label="Buscar">
@@ -181,6 +173,17 @@ details.facet label small{margin-left:auto;color:#5a636e}
     <div id="dir"></div>
   </section>
 
+  <section id="edicion">
+    <h2 id="ed-title" data-i18n="edCurrent">Edición actual</h2>
+    <div class="intro" id="ed-intro" hidden></div>
+  </section>
+
+  <section id="novedades">
+    <h2 data-i18n="newsH">Novedades</h2>
+    <p class="sub" data-i18n="newsSub">Webs y perfiles encontrados por primera vez desde la edición anterior. Se revisa cada cuatro meses.</p>
+    <div class="list" id="new-list"></div>
+  </section>
+
   <section id="archivo">
     <h2 data-i18n="archH">Ediciones anteriores</h2>
     <div id="arch"></div>
@@ -189,7 +192,7 @@ details.facet label small{margin-left:auto;color:#5a636e}
 
 <footer>
   <div class="wrap" data-i18n="footer">
-    Un boletín de PMS GO (Phelan-McDermid Syndrome Global Organization). Recopilación automática a partir de búsquedas públicas en internet. «Nuevo» significa que la búsqueda lo ha encontrado por primera vez esa fecha, no necesariamente que se haya creado ese día. Si ves un enlace roto o falta alguna página, escríbenos.
+    Un boletín de PMS GO (Phelan-McDermid Syndrome Global Organization). Recopilación automática a partir de búsquedas públicas en internet. «Nuevo» señala lo publicado en los últimos cuatro meses. Si ves un enlace roto o falta alguna página, escríbenos.
   </div>
 </footer>
 
@@ -206,11 +209,13 @@ details.facet label small{margin-left:auto;color:#5a636e}
   var T={
     es:{theme:'Tema',kicker:'Boletín cuatrimestral · abril, agosto y diciembre',h1:'Phelan-McDermid · SHANK3 · 22q13 en la red',
       legNew:'Nuevo en esta edición',legOld:'Ya conocido',edCurrent:'Edición actual',newsH:'Novedades',
-      newsSub:'Webs y perfiles encontrados por primera vez desde la edición anterior. Se revisa cada cuatro meses.',
-      dirH:'Directorio completo',dirSub:'Todas las webs y redes sociales encontradas. Puedes combinar varios filtros a la vez: por ejemplo, idioma español, país Argentina y entrevistas a familias.',
+      newsSub:'Lo publicado en los últimos cuatro meses. El directorio se revisa cada cuatro meses.',
+      cta:'Buscar enlaces por temática, idioma o país',
+      dirH:'Buscar enlaces',dirSub:'Elige una o varias temáticas, idiomas o países y verás al momento los enlaces que cumplen todo. Por ejemplo: español + Argentina + entrevistas a familias.',
+      hint:'Elige una temática, un idioma o un país, o escribe en el buscador, y aquí aparecerán los enlaces.',showAll:'Ver todo el directorio',
       search:'Buscar por nombre, país, descripción…',allTopics:'Todos los temas',allLangs:'Todos los idiomas',allTypes:'Todos los tipos',
       archH:'Ediciones anteriores',
-      footer:'Un boletín de PMS GO (Phelan-McDermid Syndrome Global Organization). Recopilación automática a partir de búsquedas públicas en internet. «Nuevo» significa que la búsqueda lo ha encontrado por primera vez esa fecha, no necesariamente que se haya creado ese día. Si ves un enlace roto o falta alguna página, escríbenos.',
+      footer:'Un boletín de PMS GO (Phelan-McDermid Syndrome Global Organization). Recopilación automática a partir de búsquedas públicas en internet. «Nuevo» señala lo publicado en los últimos cuatro meses. Si ves un enlace roto o falta alguna página, escríbenos.',
       edition:'Edición',lastReview:'Última revisión',sites:'webs y perfiles',langs:'idiomas',newEd:'nuevos en esta edición',
       emptyNew:'En esta revisión no ha aparecido nada nuevo. La próxima búsqueda será dentro de cuatro meses.',
       noResults:'No hay resultados con esos filtros.',firstEd:'Esta es la primera edición.',news:'novedades',
@@ -223,11 +228,13 @@ details.facet label small{margin-left:auto;color:#5a636e}
       cats:{'investigacion':'Investigación','articulo-revista':'Publicaciones en revistas médicas','ensayo-clinico':'Ensayos clínicos','terapias':'Terapias y fármacos','noticia':'Noticias y prensa','boletin':'Boletines informativos','entrevista-familias':'Entrevistas y testimonios de familias','entrevista-medicos':'Entrevistas a médicos','entrevista-investigadores':'Entrevistas a investigadores','guia-practica':'Guías prácticas y de manejo','ficha-informativa':'Información general','asociacion':'Asociaciones y fundaciones','comunidad':'Comunidades y grupos en redes','recaudacion':'Donaciones y recaudación','eventos':'Eventos y jornadas','clinica':'Centros clínicos y consultas','podcast-video':'Pódcast y vídeos'}},
     en:{theme:'Theme',kicker:'Four-monthly bulletin · April, August and December',h1:'Phelan-McDermid · SHANK3 · 22q13 on the web',
       legNew:'New in this edition',legOld:'Already listed',edCurrent:'Current edition',newsH:"What's new",
-      newsSub:'Websites and profiles found for the first time since the previous edition. Reviewed every four months.',
-      dirH:'Full directory',dirSub:'Every website and social media profile found. You can combine several filters at once: for example Spanish language, Argentina and family interviews.',
+      newsSub:'What was published in the last four months. The directory is reviewed every four months.',
+      cta:'Search links by topic, language or country',
+      dirH:'Search links',dirSub:'Choose one or more topics, languages or countries and you will instantly see the links that match them all. For example: Spanish + Argentina + family interviews.',
+      hint:'Choose a topic, a language or a country, or type in the search box, and the links will appear here.',showAll:'See the whole directory',
       search:'Search by name, country, description…',allTopics:'All topics',allLangs:'All languages',allTypes:'All types',
       archH:'Previous editions',
-      footer:'A PMS GO (Phelan-McDermid Syndrome Global Organization) bulletin. Compiled automatically from public internet searches. "New" means the search found it for the first time on that date, not necessarily that it was created then. If you spot a broken link or a missing page, let us know.',
+      footer:'A PMS GO (Phelan-McDermid Syndrome Global Organization) bulletin. Compiled automatically from public internet searches. "New" marks what was published in the last four months. If you spot a broken link or a missing page, let us know.',
       edition:'Edition',lastReview:'Last review',sites:'websites and profiles',langs:'languages',newEd:'new in this edition',
       emptyNew:'Nothing new turned up in this review. The next search will be in four months.',
       noResults:'No results match those filters.',firstEd:'This is the first edition.',news:'new items',
@@ -247,7 +254,7 @@ details.facet label small{margin-left:auto;color:#5a636e}
   })();
   var DATA=null, EDS=null, ENTRIES=[];
   var CAT_ORDER=['investigacion','articulo-revista','ensayo-clinico','terapias','guia-practica','boletin','entrevista-familias','entrevista-medicos','entrevista-investigadores','noticia','ficha-informativa','asociacion','comunidad','clinica','eventos','recaudacion','podcast-video'];
-  var F={q:'',sort:'lang',cat:new Set(),lang:new Set(),country:new Set(),type:new Set(),topic:new Set()};
+  var F={q:'',sort:'lang',all:false,cat:new Set(),lang:new Set(),country:new Set(),type:new Set(),topic:new Set()};
   var OPEN={};
   var FACETS=[
     {k:'lang',label:'fLang',get:function(e){return [e.language];},name:function(v){return lang(v);}},
@@ -300,13 +307,19 @@ details.facet label small{margin-left:auto;color:#5a636e}
     F.cat.forEach(function(v){act.push(['cat',v,tr('cats')[v]||v]);});
     FACETS.forEach(function(f){F[f.k].forEach(function(v){act.push([f.k,v,f.name(v)]);});});
     var a=document.getElementById('active');
-    a.innerHTML='<span class="count">'+list.length+' '+esc(tr('results'))+'</span>'+act.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'">'+esc(x[2])+'</button>';}).join('')+
+    a.innerHTML=(act.length||F.q.trim()||F.all?'<span class="count">'+list.length+' '+esc(tr('results'))+'</span>':'')+act.map(function(x,i){return '<button type="button" class="chip" data-i="'+i+'">'+esc(x[2])+'</button>';}).join('')+
       (act.length||F.q?'<button type="button" class="clear" id="clearall">'+esc(tr('clear'))+'</button>':'');
     a.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){var x=act[+b.getAttribute('data-i')];toggle(x[0],x[1]);};});
-    var ca=document.getElementById('clearall'); if(ca)ca.onclick=function(){['cat','lang','country','type','topic'].forEach(function(k){F[k].clear();});F.q='';document.getElementById('q').value='';drawDir();};
+    var ca=document.getElementById('clearall'); if(ca)ca.onclick=function(){['cat','lang','country','type','topic'].forEach(function(k){F[k].clear();});F.q='';F.all=false;document.getElementById('q').value='';drawDir();};
     var note=document.getElementById('rank-note'); note.hidden=F.sort!=='journal'; note.textContent=tr('rankNote');
     var byName=function(a,b){return nm(a).localeCompare(nm(b),L);};
     var html;
+    if(!act.length&&!F.q.trim()&&!F.all){
+      html='<p class="hint">'+esc(tr('hint'))+' <button type="button" class="showall" id="showall">'+esc(tr('showAll'))+' ('+entries.length+')</button></p>';
+      document.getElementById('dir').innerHTML=html;
+      document.getElementById('showall').onclick=function(){F.all=true;drawDir();};
+      return;
+    }
     if(!list.length){html='<p class="empty">'+esc(tr('noResults'))+'</p>';}
     else if(F.sort==='lang'){
       var groups={}; list.forEach(function(e){(groups[e.language]=groups[e.language]||[]).push(e);});
@@ -366,14 +379,14 @@ details.facet label small{margin-left:auto;color:#5a636e}
     var data=DATA, eds=EDS;
     var today=data.actualizado.slice(0,10);
     var ed=eds.ediciones.slice().sort(function(a,b){return b.fecha.localeCompare(a.fecha);});
-    var prev=ed.length>1?ed[1].fecha:'0000-00-00';
     var cur=ed[0];
+    // «Nuevo» = las URL que la edición actual lista en «nuevas» (lo publicado en los últimos cuatro meses)
+    var nuevas=new Set(cur&&cur.nuevas||[]);
     var entries=data.entradas.map(function(e){
-      // Cuatrimestral: «nuevo» = encontrado desde la edición anterior
-      e._new=!e.inicial&&e.first_seen>prev&&e.first_seen<=today;
+      e._new=nuevas.has(e.url);
       return e;
     });
-    var fresh=entries.filter(function(e){return e._new;}).sort(function(a,b){return b.first_seen.localeCompare(a.first_seen)||nm(a).localeCompare(nm(b),L);});
+    var fresh=entries.filter(function(e){return e._new;}).sort(function(a,b){return String(b.created||'').localeCompare(String(a.created||''))||nm(a).localeCompare(nm(b),L);});
 
     document.getElementById('meta').innerHTML=(cur?'<strong>'+tr('edition')+' nº '+cur.numero+'</strong> · '+esc(fmt(cur.fecha))+' · ':'')+tr('lastReview')+': '+esc(fmt(today));
     var langs={}; entries.forEach(function(e){langs[e.language]=1;});

@@ -27,13 +27,14 @@ Esta tarea se ejecuta **cada 4 meses** (18 de abril, 18 de agosto y 18 de diciem
    `{"journal": "nombre de la revista", "issn": "xxxx-xxxx o null", "year": año o null, "sjr": valor SJR o null, "quartile": "Q1".."Q4" o null, "sjr_year": año del SJR o null}`.
    El SJR y el cuartil se toman de SCImago (scimagojr.com) con WebSearch. **Nunca te inventes la cifra**: si no la puedes confirmar, pon `null`. La web ordena las publicaciones por este valor.
    No pongas `"inicial": true` en las entradas nuevas: esa marca es solo para el listado de partida y hace que no salgan resaltadas.
-7. Pon en `actualizado` la fecha y hora de hoy (`AAAA-MM-DDTHH:MM`), aunque no haya novedades. Guarda el JSON en UTF-8 y comprueba que sigue siendo válido.
+7. **Comprueba los enlaces de las publicaciones nuevas** (solo esas; el resto ya lo ha comprobado la otra tarea). Después de añadirlas, ejecuta `python -I tools/comprobar_enlaces.py --nuevas`. Si alguna sale rota, búscale la dirección correcta o quítala antes de publicar. Si sale en «revisar», ábrela con WebFetch para confirmar que funciona.
+8. Pon en `actualizado` la fecha y hora de hoy (`AAAA-MM-DDTHH:MM`), aunque no haya novedades. Guarda el JSON en UTF-8 y comprueba que sigue siendo válido.
 
 ## 1 bis. Comprobar que los enlaces siguen funcionando (en cada revisión)
 
-Para mantener la calidad de lo publicado, cada mes de revisión se comprueban todos los enlaces ya publicados, no solo los nuevos. Lo hace una tarea programada aparte, `boletin-phelan-enlaces`, en **bloques de 50 enlaces**. Se ejecuta los días 3, 7, 11, 15, 19, 23, 27 y 30 de abril, agosto y diciembre; el día 30 termina todos los que queden. La revisión del día 18 no comprueba enlaces: solo busca novedades.
+Para mantener la calidad de lo publicado, cada mes de revisión se comprueban todos los enlaces ya publicados, no solo los nuevos. Lo hace una tarea programada aparte, `boletin-phelan-enlaces`, **siempre en bloques de 50 enlaces** y justo antes de cada revisión: los días impares del 1 al 17 de abril, agosto y diciembre (9 bloques, hasta 450 enlaces). Si algún ciclo no se termina a tiempo, se sigue en bloques de 50 después del día 18. La revisión del día 18 **solo comprueba los enlaces de las publicaciones nuevas** que añade (ver más abajo).
 
-1. En la carpeta del proyecto, ejecuta `python -I tools/comprobar_enlaces.py --bloque 50`. El script lleva la cuenta de los enlaces ya revisados ese mes en `data/partes/enlaces-estado.json`. Muestra un resumen y guarda el detalle en `data/partes/enlaces.json`. La carpeta `data/partes` no se publica.
+1. En la carpeta del proyecto, ejecuta `python -I tools/comprobar_enlaces.py --bloque 50` (siempre 50). El script lleva la cuenta de los enlaces ya revisados ese mes en `data/partes/enlaces-estado.json`. Muestra un resumen y guarda el detalle en `data/partes/enlaces.json`. La carpeta `data/partes` no se publica.
 2. Para cada enlace **roto** (404/410, o el dominio ya no existe):
    - Busca con WebSearch si la misma página, cuenta o publicación tiene una dirección nueva (cambio de dominio, nueva URL del artículo, DOI, copia en PubMed Central…).
    - Si la encuentras y es claramente la misma, cambia `url` por la nueva y deja el resto de la entrada igual, incluida `first_seen`. Cambia también la URL en `nuevas` de `data/ediciones.json` si aparece allí.

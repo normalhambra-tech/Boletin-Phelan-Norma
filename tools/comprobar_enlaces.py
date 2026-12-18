@@ -5,8 +5,8 @@ Uso (desde la carpeta del proyecto):
     python -I tools/comprobar_enlaces.py --pendientes    solo dice cuántos quedan por revisar en este ciclo
     python -I tools/comprobar_enlaces.py                 comprueba todos de una vez
 
-El ciclo es el mes de revisión (AAAA-MM). Los enlaces ya revisados se apuntan en data/partes/enlaces-estado.json;
-al empezar un mes nuevo, el ciclo empieza de cero. El resultado de cada pasada se guarda en
+El ciclo es la revisión a la que corresponde (AAAA-04, AAAA-08 o AAAA-12; ver ciclo_de). Los enlaces ya revisados
+se apuntan en data/partes/enlaces-estado.json; al empezar el siguiente mes de revisión, el ciclo empieza de cero. El resultado de cada pasada se guarda en
 data/partes/enlaces.json (carpeta no publicada) y se muestra un resumen en pantalla.
 Clasificación:
   ok              -> responde bien (2xx/3xx).
@@ -53,17 +53,39 @@ def check(url):
         return {'url': url, 'estado': 'no_verificable' if social else 'revisar', 'error': str(e)[:160]}
 
 
+def ciclo_de(d):
+    """Ciclo = la revisión a la que corresponde la comprobación (abril, agosto o diciembre).
+    Del 1 al 17 de un mes de revisión se prepara la revisión de ese mes; desde el 18 y en los meses
+    siguientes se sigue en el mismo ciclo hasta que empiece el siguiente mes de revisión
+    (p. ej., del 19 de diciembre a marzo sigue siendo el ciclo de diciembre)."""
+    m = max([x for x in (4, 8, 12) if x <= d.month], default=None)
+    if m is None:
+        return f'{d.year - 1}-12'
+    return f'{d.year}-{m:02d}'
+
+
 def main():
     import argparse, datetime
     ap = argparse.ArgumentParser()
     ap.add_argument('--bloque', type=int, default=0)
     ap.add_argument('--pendientes', action='store_true')
+    ap.add_argument('--nuevas', action='store_true', help='solo las entradas añadidas hoy (first_seen = hoy); no cuenta para el ciclo')
     a = ap.parse_args()
     s = json.load(open(os.path.join(DATA, 'sitios.json'), encoding='utf-8'))
+    if a.nuevas:
+        hoy = datetime.date.today().isoformat()
+        urls = [x['url'] for x in s['entradas'] if x.get('first_seen') == hoy]
+        if not urls:
+            print('No hay entradas añadidas hoy.'); return
+        with ThreadPoolExecutor(max_workers=12) as ex:
+            res = list(ex.map(check, urls))
+        for r in res:
+            print(f"- {r['estado']} | {r['url']} | {r.get('codigo') or r.get('error')}")
+        return
     todas = sorted(x['url'] for x in s['entradas'])
     os.makedirs(os.path.join(DATA, 'partes'), exist_ok=True)
     est_path = os.path.join(DATA, 'partes', 'enlaces-estado.json')
-    ciclo = datetime.date.today().strftime('%Y-%m')
+    ciclo = ciclo_de(datetime.date.today())
     estado = json.load(open(est_path, encoding='utf-8')) if os.path.exists(est_path) else {}
     if estado.get('ciclo') != ciclo:
         estado = {'ciclo': ciclo, 'comprobadas': []}

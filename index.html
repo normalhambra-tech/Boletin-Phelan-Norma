@@ -126,6 +126,10 @@ details.facet label small{margin-left:auto;color:#5a636e}
 .tag.cat-tag{background:#eef3e0;color:#2C654F}
 .tag.journal{background:#171717;color:#fff}
 .tag.journal b{color:#8BCDDE}
+.disclaimer{margin:22px 0 0;background:#fff;border:2px solid #2C654F;border-left-width:8px;border-radius:12px;padding:14px 18px;color:#171717}
+.disclaimer p{margin:6px 0;font-size:.93rem;line-height:1.55}
+.disc-h{font-weight:700;color:#2C654F!important;font-size:1rem!important;margin-top:0!important}
+.disc-h::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#2C654F;color:#fff;font-weight:700;margin-right:8px;font-size:.85rem}
 .cta{display:inline-block;margin-top:14px;background:#2C654F;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 20px}
 .cta::before{content:"⌕ ";font-size:1.1em}
 .cta:hover{background:#171717}
@@ -155,6 +159,12 @@ details.facet label small{margin-left:auto;color:#5a636e}
 </header>
 
 <main class="wrap">
+  <aside class="disclaimer" role="note" aria-labelledby="disc-h">
+    <p class="disc-h" id="disc-h" data-i18n="discH">Aviso importante: descargo de responsabilidad</p>
+    <p data-i18n="discP1">Esta web es un directorio que recopila enlaces a webs, redes sociales y publicaciones sobre el síndrome de Phelan-McDermid que ya existen en todo el mundo. Solo los compartimos como herramienta de trabajo y de divulgación.</p>
+    <p data-i18n="discP2">PMS GO no revisa ni valida científicamente estos contenidos. Que un enlace aparezca aquí no significa que lo respaldemos ni que compartamos lo que dice. No nos hacemos responsables del contenido, la exactitud ni la actualización de las páginas enlazadas, que son responsabilidad de sus autores.</p>
+    <p data-i18n="discP3">Nada de lo que encuentres aquí sustituye el consejo de un profesional sanitario: consulta siempre con tu equipo médico antes de tomar cualquier decisión. Si ves un error o un contenido inadecuado, avísanos.</p>
+  </aside>
   <div class="stats" id="stats"></div>
 
   <section id="buscar">
@@ -211,6 +221,10 @@ details.facet label small{margin-left:auto;color:#5a636e}
       legNew:'Nuevo en esta edición',legOld:'Ya conocido',edCurrent:'Edición actual',newsH:'Novedades',
       newsSub:'Lo publicado en los últimos cuatro meses. El directorio se revisa cada cuatro meses.',
       cta:'Buscar enlaces por temática, idioma o país',
+      discH:'Aviso importante: descargo de responsabilidad',
+      discP1:'Esta web es un directorio que recopila enlaces a webs, redes sociales y publicaciones sobre el síndrome de Phelan-McDermid que ya existen en todo el mundo. Solo los compartimos como herramienta de trabajo y de divulgación.',
+      discP2:'PMS GO no revisa ni valida científicamente estos contenidos. Que un enlace aparezca aquí no significa que lo respaldemos ni que compartamos lo que dice. No nos hacemos responsables del contenido, la exactitud ni la actualización de las páginas enlazadas, que son responsabilidad de sus autores.',
+      discP3:'Nada de lo que encuentres aquí sustituye el consejo de un profesional sanitario: consulta siempre con tu equipo médico antes de tomar cualquier decisión. Si ves un error o un contenido inadecuado, avísanos.',
       dirH:'Buscar enlaces',dirSub:'Elige una o varias temáticas, idiomas o países y verás al momento los enlaces que cumplen todo. Por ejemplo: español + Argentina + entrevistas a familias.',
       hint:'Elige una temática, un idioma o un país, o escribe en el buscador, y aquí aparecerán los enlaces.',showAll:'Ver todo el directorio',
       search:'Buscar por nombre, país, descripción…',allTopics:'Todos los temas',allLangs:'Todos los idiomas',allTypes:'Todos los tipos',
@@ -231,6 +245,10 @@ details.facet label small{margin-left:auto;color:#5a636e}
       legNew:'New in this edition',legOld:'Already listed',edCurrent:'Current edition',newsH:"What's new",
       newsSub:'What was published in the last four months. The directory is reviewed every four months.',
       cta:'Search links by topic, language or country',
+      discH:'Important notice: disclaimer',
+      discP1:'This website is a directory that gathers links to websites, social media and publications about Phelan-McDermid syndrome that already exist around the world. We share them solely as a working and awareness tool.',
+      discP2:'PMS GO does not review or scientifically validate this content. A link appearing here does not mean that we endorse it or agree with what it says. We accept no responsibility for the content, accuracy or currency of the linked pages, which remain the responsibility of their authors.',
+      discP3:'Nothing you find here replaces the advice of a healthcare professional: always consult your medical team before making any decision. If you spot an error or inappropriate content, please let us know.',
       dirH:'Search links',dirSub:'Choose one or more topics, languages or countries and you will instantly see the links that match them all. For example: Spanish + Argentina + family interviews.',
       hint:'Choose a topic, a language or a country, or type in the search box, and the links will appear here.',showAll:'See the whole directory',
       search:'Search by name, country, description…',allTopics:'All topics',allLangs:'All languages',allTypes:'All types',
